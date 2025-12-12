@@ -21,7 +21,7 @@ exports.handler = metricScope(metrics => async (event, context) => {
   // Your business logics goes here
 
   // Define your custom metrics payload - record ID in the database, operation performed, etc.
-  // In this example we will use HTTP method 
+  // In this example we will use HTTP method
   metricPayload.operation = event.requestContext.http.method;
 
   metrics.setProperty("Payload", metricPayload);

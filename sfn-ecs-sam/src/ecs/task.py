@@ -31,14 +31,14 @@ try:
         data = obj['Body'].read().decode('utf-8').splitlines(True)
         reader = csv.reader(data)
         print("File Found: " + fileObject['Key'])
-        
+
         print("File content:")
         for row in reader:
             print(row)
 
     # Create response to send to Step Function
     result = {
-        "bucket": bucket,  
+        "bucket": bucket,
         "result": "pass",
         "processing_date": processing_date,
     }

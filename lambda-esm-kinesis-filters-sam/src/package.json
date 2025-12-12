@@ -1,8 +1,14 @@
 {
-    "name": "lambda-esm-filter-kinesis",
-    "version": "1.0.0",
-    "description": "Demo code for Kinesis event filtering",
-    "private": true,
-    "license": "MIT",
-    "type": "module"
+  "name": "lambda-esm-filter-kinesis",
+  "version": "1.0.0",
+  "description": "Demo code for Kinesis event filtering",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  }
 }

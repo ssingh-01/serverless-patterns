@@ -1,11 +1,11 @@
 import { Role } from "aws-cdk-lib/aws-iam";
 import { Construct } from 'constructs';
 import { Artifact } from "aws-cdk-lib/aws-codepipeline";
-import { 
-  ComputeType, 
-  PipelineProject, 
-  BuildSpec, 
-  LinuxBuildImage 
+import {
+  ComputeType,
+  PipelineProject,
+  BuildSpec,
+  LinuxBuildImage
 } from "aws-cdk-lib/aws-codebuild";
 import { CodeBuildAction } from "aws-cdk-lib/aws-codepipeline-actions";
 
@@ -34,7 +34,7 @@ export const getEndToEndTestsActions = (
         installCommands,
         // The below cli command specifies what to run on this CodeBuild server.
         [
-          ...buildCommands, 
+          ...buildCommands,
           `echo "Run additional commands for ${groupOne}"`,
           "tsc mock-e2e-1.ts",
           "node mock-e2e-1.ts"
@@ -53,7 +53,7 @@ export const getEndToEndTestsActions = (
         installCommands,
         // The below cli command specifies what to run on this CodeBuild server.
         [
-          ...buildCommands, 
+          ...buildCommands,
           `echo "Run additional commands for ${groupTwo}"`,
           "tsc mock-e2e-1.ts",
           "node mock-e2e-2.ts"

@@ -1413,8 +1413,6 @@ class rruleset(rrulebase):
         self._len = total
 
 
-
-
 class _rrulestr(object):
     """ Parses a string representation of a recurrence rule or set of
     recurrence rules.

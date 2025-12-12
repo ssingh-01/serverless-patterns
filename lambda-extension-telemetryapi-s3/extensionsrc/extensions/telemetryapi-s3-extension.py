@@ -28,7 +28,7 @@ s3 = boto3.resource('s3')
 extension_id = ""
 pending_queue = Queue()
 
-class TelemetryHTTPHandler(BaseHTTPRequestHandler): 
+class TelemetryHTTPHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
             cl = self.headers.get("Content-Length")
@@ -125,11 +125,11 @@ def subscribe_telemetry_api(ext_id):
     endpoint =  f"http://{os.environ['AWS_LAMBDA_RUNTIME_API']}/2022-07-01/telemetry"
     req = urllib.request.Request(endpoint)
     req.method = 'PUT'
-    req.add_header(LAMBDA_AGENT_IDENTIFIER_HEADER_KEY, ext_id)   
+    req.add_header(LAMBDA_AGENT_IDENTIFIER_HEADER_KEY, ext_id)
     req.add_header("Content-Type", "application/json")
     data = json.dumps(subscription_body).encode("utf-8")
     req.data = data
-    resp = urllib.request.urlopen(req)    
+    resp = urllib.request.urlopen(req)
     print(f"Subscription response code = {resp.status}")
 
 def serve(started_event, server):
@@ -160,13 +160,13 @@ def main():
     s3 = boto3.resource('s3')
     #Start HTTP listener to listen to Telemetry API
     start_listener()
-    # Register Extension API and Subscribe to Telemetry API with HTTP Listener which created previously 
+    # Register Extension API and Subscribe to Telemetry API with HTTP Listener which created previously
     extension_id = register_extension()
     subscribe_telemetry_api(extension_id)
-    #While HTTP Listener listen to Teleymetry API and put log to the queue, 
-    #process events will check the queue and put the log to S3 and then send signal to Extension API for next event 
+    #While HTTP Listener listen to Teleymetry API and put log to the queue,
+    #process events will check the queue and put the log to S3 and then send signal to Extension API for next event
     process_events(extension_id)
-    
+
 
 if __name__ == "__main__":
-    main()    
+    main()

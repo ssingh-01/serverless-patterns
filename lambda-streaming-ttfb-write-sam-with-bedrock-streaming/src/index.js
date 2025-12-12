@@ -69,7 +69,7 @@ exports.handler = awslambda.streamifyResponse(
             const chunks = []
             for await (const value of actualStream) {
                 const jsonString = new TextDecoder().decode(value.body); // body is a Uint8Array. jsonString->'{"bytes":"eyJjb21wbGV0aW9uIjoiIEkiLCJzdG9wX3JlYXNvbiI6bnVsbH0="}'
-                const base64encoded = JSON.parse(jsonString).bytes; // base64 encoded string. 
+                const base64encoded = JSON.parse(jsonString).bytes; // base64 encoded string.
                 const decodedString = Buffer.from(base64encoded, "base64").toString(
                     "utf-8"
                   );

@@ -26,7 +26,7 @@ class Auth0IntegrationStack(Stack):
         #stack inputs
         AUTH0_PARTNER_EVENT_BUS = CfnParameter(self,id="auth0EventBusName", type="String",
             description="The name of event bus the the Auth0 Partner EventSource is associated with.")
-        
+
         #turn partner event bus from string to IEventBus object
         partner_event_bus = events.EventBus.from_event_bus_name(scope=self,id='partner-event-bus',event_bus_name=AUTH0_PARTNER_EVENT_BUS.value_as_string)
 
@@ -52,9 +52,9 @@ class Auth0IntegrationStack(Stack):
             ]
         )
 
-        # A Lambda function to consume and process failed login events 
+        # A Lambda function to consume and process failed login events
         auth0_process_failed_login_lambda = _lambda.Function(
-            self, 
+            self,
             id='Auth0ProcessFailedLoginLambda',
             runtime=_lambda.Runtime.PYTHON_3_8,
             code=_lambda.Code.from_asset('src'),
@@ -66,8 +66,8 @@ class Auth0IntegrationStack(Stack):
         #EventBridge Auth0 all events rule
         auth0_all_events_rule = events.Rule(
             self,
-            id="Auth0AllEventsRule", 
-            event_bus=partner_event_bus     
+            id="Auth0AllEventsRule",
+            event_bus=partner_event_bus
             )
 
         #add event pattern to rule
@@ -81,9 +81,9 @@ class Auth0IntegrationStack(Stack):
 
         #EventBridge Auth0 failed login events
         auth0_failed_login_events_rule = events.Rule(
-            self, 
+            self,
             id="Auth0FailedLoginEventsRule",
-            event_bus=partner_event_bus     
+            event_bus=partner_event_bus
         )
 
         #Add rule to the event bus for the "limit_wc" pattern created above

@@ -16,7 +16,7 @@ export class S3Buckets extends NestedStack {
         this.kfh_bucket = new Bucket(this, 'kfh-bucket', {
             removalPolicy: RemovalPolicy.DESTROY,
             autoDeleteObjects: true
-        }) 
+        })
 
         new CfnOutput(this, 'KfhDataBucketName', { value: this.kfh_bucket.bucketName })
         new CfnOutput(this, 'KfhDataBucketArn', { value: this.kfh_bucket.bucketArn })

@@ -16,7 +16,7 @@ export class AuroraRegionalClusterStack extends Stack {
     const cfnGlobalCluster = props.cfnGlobalCluster;
     const databasename = 'sample';
 
-    // VPC 
+    // VPC
     const vpc = new Vpc(this, 'Vpc', {
       ipAddresses: IpAddresses.cidr('10.0.0.0/16'),
       natGateways: 0,
@@ -34,7 +34,7 @@ export class AuroraRegionalClusterStack extends Stack {
       ]
     });
 
-    // Security group 
+    // Security group
     const dbSecurityGroup: SecurityGroup = new SecurityGroup(this, 'db-security-group', {
       securityGroupName: 'db-security-group',
       description: 'db-security-group',

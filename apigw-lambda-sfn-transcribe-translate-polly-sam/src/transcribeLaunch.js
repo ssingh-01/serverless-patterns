@@ -12,7 +12,7 @@ module.exports.handler = async (event, context) => {
 
     const fileUri = `https://${inputBucket}.s3.amazonaws.com/${key}`,
       jobName = `s3-lambda-audio-transcribe-${id}`;
-    
+
     let OUTPUT_BUCKET = inputBucket // Need separate destination
     let code = (inputLanguageCode == "" ? 'en-US':inputLanguageCode);
     const params = {

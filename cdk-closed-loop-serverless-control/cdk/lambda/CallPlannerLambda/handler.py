@@ -12,7 +12,7 @@ def handler(event, context):
         StateValue='ALARM',
         AlarmTypes=["CompositeAlarm"]
     )
-    
+
     if len(cw_response['CompositeAlarms'])>0:
         return {"status": "ThirdPartyCallStatus is on ALARM, skipping the EventBridge put"}
 
@@ -32,4 +32,3 @@ def handler(event, context):
             return {"status": "Message put to EventBridge", "event":event}
         else:
             return {"status": "Message put failed to EventBridge", "event":event, "response": response}
-

@@ -25,18 +25,18 @@ def lambda_handler(event, context):
                 if (ipaddress.IPv6Network(cidr).overlaps(ipaddress.IPv6Network(allowed_cidr))):
                     allowed = True
                     print("CIDR is in allowed list, ignoring.")
-        except: 
+        except:
             print("No allowed list exists.")
         if not allowed:
             print("CIDR is not in allowed list, removing advertisement.")
             response = ec2.withdraw_byoip_cidr(
-                Cidr=cidr, 
+                Cidr=cidr,
                 DryRun=False
             )
-            
+
             message="Attempt to advertise BYOIP CIDR {} blocked via automation.".format(cidr)
             subject="BYOIP CIDR Advertisement Withdrawn"
-            
+
             sns.publish(
                 TopicArn=os.environ["SNSTopic"],
                 Message=message,

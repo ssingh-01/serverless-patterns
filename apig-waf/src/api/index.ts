@@ -18,7 +18,7 @@ export class ApiStack extends cdk.Stack {
 
     //Grant api gateway invoke permission on lambda
     handler.grantInvoke(new ServicePrincipal('apigateway.amazonaws.com'));
-    
+
     const apiResourcePolicy = new PolicyDocument({
       statements: [
         new PolicyStatement({
@@ -29,7 +29,7 @@ export class ApiStack extends cdk.Stack {
         })
       ]
     });
-    
+
     const restapi  = new LambdaRestApi(this, config.prefix, {
       handler,
       description: config.description,

@@ -17,7 +17,7 @@ export class ApigwKinesisIntegrationStack extends cdk.Stack {
 
       // RestApi
       const restApi = new RestApi(this, 'ApiKinesisRestApi')
-      
+
       // Add a resource for Kinesis Streams
       const streamsResource = restApi.root.addResource('kinesis');
 
@@ -26,10 +26,10 @@ export class ApigwKinesisIntegrationStack extends cdk.Stack {
         assumedBy: new ServicePrincipal('apigateway.amazonaws.com'),
       });
 
-      integrationRole.addToPolicy(new PolicyStatement({ 
+      integrationRole.addToPolicy(new PolicyStatement({
         effect: Effect.ALLOW,
         resources: ['*'],
-        actions: ['kinesis:*'], 
+        actions: ['kinesis:*'],
       }));
 
       // Create GET Method to list Kinesis Data Streams
@@ -43,7 +43,7 @@ export class ApigwKinesisIntegrationStack extends cdk.Stack {
             credentialsRole: integrationRole,
             passthroughBehavior: PassthroughBehavior.WHEN_NO_TEMPLATES,
             requestTemplates: {
-              ['application/json']: JSON.stringify({}), 
+              ['application/json']: JSON.stringify({}),
             },
             integrationResponses: [
               {
@@ -144,7 +144,7 @@ export class ApigwKinesisIntegrationStack extends cdk.Stack {
       );
 
       getRecordsMethod.addMethodResponse(methodResponse);
-          
+
       // Create PUT method and related resources to put 1 record from a stream
 
       const putRecordRequestTemplate = {

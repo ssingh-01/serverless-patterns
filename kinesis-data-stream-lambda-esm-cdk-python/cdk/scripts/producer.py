@@ -23,7 +23,7 @@ def generate(stream_name, kinesis_client):
     for _ in range(0, MAX_RECORDS):
         data = get_data()
         print(data)
-        
+
         kinesis_client.put_record(
             StreamName=stream_name, Data=json.dumps(data),
             PartitionKey="myPartitionKey" #random.choice(["pk1", "pk2", "pk3", "pk4"])

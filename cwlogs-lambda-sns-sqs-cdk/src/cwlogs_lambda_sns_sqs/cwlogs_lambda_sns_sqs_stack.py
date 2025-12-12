@@ -32,8 +32,8 @@ class CwlogsLambdaSnsSqsStack(Stack):
         topic = sns.Topic(self, 'LambdaTopic',
             master_key=alias
         )
-        
-        #Create a Lambda function and Lambda execution role 
+
+        #Create a Lambda function and Lambda execution role
         lambda_execution_role = iam.Role(self, "Custom Lambda Role",
             assumed_by=iam.ServicePrincipal("lambda.amazonaws.com")
         )
@@ -48,12 +48,12 @@ class CwlogsLambdaSnsSqsStack(Stack):
 
         #Create a CloudWatch Log group and stream
         log_group = logs.LogGroup(self, "LogGroup")
-        
+
         log_stream = logs.LogStream(self, "LogStream",
             log_group=log_group,
         )
-        
-        
+
+
         #IAM role to access CloudWatch logs
         subscribed_lambda.add_to_role_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
@@ -64,10 +64,10 @@ class CwlogsLambdaSnsSqsStack(Stack):
             ],
             resources=["*"],
         ))
-        
-        #CDK Nag rule suppression for wildcard permission 
+
+        #CDK Nag rule suppression for wildcard permission
         cdk_nag.NagSuppressions.add_resource_suppressions(lambda_execution_role, [{
-                "id":"AwsSolutions-IAM5", 
+                "id":"AwsSolutions-IAM5",
                 "reason":"To create custom Lambda execution role to write to CloudWatch.",
                 "applies_to": [{
                     "regex": "Resource::arn:aws:logs:(.*):\\*$/g"
@@ -75,9 +75,9 @@ class CwlogsLambdaSnsSqsStack(Stack):
             }],
             apply_to_children=True
             )
-        
 
-        #IAM role to invoke Lambda 
+
+        #IAM role to invoke Lambda
         subscribed_lambda.add_to_role_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             actions=[
@@ -104,7 +104,7 @@ class CwlogsLambdaSnsSqsStack(Stack):
             ],
             resources=[key.key_arn],
         ))
-        
+
         #Add Lambda as a destination for log subscription
         log_group.add_subscription_filter(
             id="lambdaSubscription",
@@ -115,11 +115,11 @@ class CwlogsLambdaSnsSqsStack(Stack):
         dead_letter_queue = sqs.Queue(self, "DeadLetterQueue",
             enforce_ssl=True
         )
-        
-        #CDK Nag rule suppression for dlq 
-        cdk_nag.NagSuppressions.add_resource_suppressions(dead_letter_queue, 
+
+        #CDK Nag rule suppression for dlq
+        cdk_nag.NagSuppressions.add_resource_suppressions(dead_letter_queue,
         [{"id":"AwsSolutions-SQS3", "reason":"This is a dead letter queue for the main queue."}])
-        
+
         #Create an SQS queue
         main_queue = sqs.Queue(self, "MainQueue",
             enforce_ssl=True,
@@ -128,26 +128,22 @@ class CwlogsLambdaSnsSqsStack(Stack):
                 queue=dead_letter_queue
         ))
 
-        
+
         #Subscribe SQS queue to SNS topic
         topic.add_subscription(sns_sub.SqsSubscription(
-            main_queue, 
+            main_queue,
             raw_message_delivery=True
         ))
-        
+
         Aspects.of(self).add(cdk_nag.AwsSolutionsChecks())
 
         #Stack Outputs
-        CfnOutput(self, "LOG GROUP NAME", 
+        CfnOutput(self, "LOG GROUP NAME",
             value=log_group.log_group_name
             )
-        CfnOutput(self, "LOG STREAM NAME", 
+        CfnOutput(self, "LOG STREAM NAME",
             value=log_stream.log_stream_name
             )
-        CfnOutput(self, "QUEUE URL", 
+        CfnOutput(self, "QUEUE URL",
             value=main_queue.queue_url
             )
-
-        
-
-         

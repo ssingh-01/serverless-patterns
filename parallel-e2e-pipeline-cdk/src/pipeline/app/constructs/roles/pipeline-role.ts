@@ -8,7 +8,7 @@ import {
 import { Construct } from 'constructs';
 
 
-interface PipelineRoleProps { 
+interface PipelineRoleProps {
   roles: string[]
 }
 

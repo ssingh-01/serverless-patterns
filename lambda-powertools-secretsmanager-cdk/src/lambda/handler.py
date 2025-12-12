@@ -27,12 +27,12 @@ def get_secret(secret_name):
 def call_api(api_url, api_key):
     try:
         http = urllib3.PoolManager()
-        headers = { 
-            "x-api-key": api_key 
+        headers = {
+            "x-api-key": api_key
         }
 
         response = http.request(
-            "POST", 
+            "POST",
             url = api_url,
             headers = headers
         )
@@ -49,7 +49,7 @@ def call_api(api_url, api_key):
 def handler(event, context):
     api_url = os.getenv(API_URL)
     api_key = get_secret(os.getenv(API_KEY_SECRET))
-    
+
     response = call_api(api_url, api_key)
 
     return {

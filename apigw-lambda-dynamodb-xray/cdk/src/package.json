@@ -1,19 +1,22 @@
 {
-    "name": "index-nodejs",
-    "version": "1.0.0",
-    "private": true,
-    "devDependencies": {
-        "aws-sdk": "latest",
-        "jest": "25.4.0",
-        "aws-lambda": "^1.0.7",
-        "@types/aws-lambda": "^8.10.51"
-
-    },
-    "dependencies": {
-        "aws-xray-sdk": "^3.3.4",
-        "aws-xray-sdk-core": "^3.3.4"
-    },
-    "scripts": {
-        "test": "jest"
-    }
+  "name": "index-nodejs",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "aws-sdk": "latest",
+    "jest": "25.4.0",
+    "aws-lambda": "^1.0.7",
+    "@types/aws-lambda": "^8.10.51"
+  },
+  "dependencies": {
+    "aws-xray-sdk": "^3.3.4",
+    "aws-xray-sdk-core": "^3.3.4"
+  },
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  }
 }

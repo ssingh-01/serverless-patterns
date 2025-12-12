@@ -11,7 +11,7 @@ def handler(event, context):
         payload = base64.b64decode(record['data']).decode('utf-8')
 
         # Do custom processing on the payload here
-        
+
         output_record = {
             'recordId': record['recordId'],
             'result': 'Ok',

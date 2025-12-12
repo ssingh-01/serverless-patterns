@@ -1,5 +1,5 @@
 import json
-import boto3 
+import boto3
 
 modelId = "anthropic.claude-v2"
 
@@ -15,7 +15,7 @@ def lambda_handler(event, context):
         print(request)
         prompt_data = request["prompt"]
         body = json.dumps({
-            'prompt': f'Human:{prompt_data}\n\nAssistant:', 
+            'prompt': f'Human:{prompt_data}\n\nAssistant:',
             'max_tokens_to_sample': 1028,
             'temperature': 1,
             'top_k': 250,
@@ -35,5 +35,3 @@ def lambda_handler(event, context):
         print(body)
 
         #### Publish response to websocket, IoT Core topic
-
-

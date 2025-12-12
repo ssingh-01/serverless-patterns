@@ -9,7 +9,7 @@ export class ApigwS3CdkStack extends Stack {
 
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    
+
     //Create REST API
     const restApi = new apigw.RestApi(this, 'S3ObjectsApi', {
       restApiName: 'S3 Proxy Service',
@@ -44,7 +44,7 @@ export class ApigwS3CdkStack extends Stack {
         integrationResponses: [{
           statusCode: '200',
           responseParameters: { 'method.response.header.Content-Type': 'integration.response.header.Content-Type'}
-        }]        
+        }]
       }
     });
     //ListAllMyBuckets method options
@@ -74,7 +74,7 @@ export class ApigwS3CdkStack extends Stack {
         integrationResponses: [{
           statusCode: '200',
           responseParameters: { 'method.response.header.Content-Type': 'integration.response.header.Content-Type'}
-        }]        
+        }]
       }
     });
     //ListBucket (Objects) method options
@@ -103,15 +103,15 @@ export class ApigwS3CdkStack extends Stack {
       options: {
         credentialsRole: this.apiGatewayRole,
         passthroughBehavior: apigw.PassthroughBehavior.WHEN_NO_TEMPLATES,
-        requestParameters: { 
+        requestParameters: {
           'integration.request.path.bucket': 'method.request.path.folder',
           'integration.request.path.object': 'method.request.path.item',
-          'integration.request.header.Accept': 'method.request.header.Accept' 
+          'integration.request.header.Accept': 'method.request.header.Accept'
         },
         integrationResponses: [{
           statusCode: '200',
           responseParameters: { 'method.response.header.Content-Type': 'integration.response.header.Content-Type'}
-        }]        
+        }]
       }
     });
 
@@ -143,15 +143,15 @@ export class ApigwS3CdkStack extends Stack {
       options: {
         credentialsRole: this.apiGatewayRole,
         passthroughBehavior: apigw.PassthroughBehavior.WHEN_NO_TEMPLATES,
-        requestParameters: { 
+        requestParameters: {
           'integration.request.path.bucket': 'method.request.path.folder',
           'integration.request.path.object': 'method.request.path.item',
-          'integration.request.header.Accept': 'method.request.header.Accept' 
+          'integration.request.header.Accept': 'method.request.header.Accept'
         },
         integrationResponses: [{
           statusCode: '200',
           responseParameters: { 'method.response.header.Content-Type': 'integration.response.header.Content-Type'}
-        }]        
+        }]
       }
     });
 
@@ -183,15 +183,15 @@ export class ApigwS3CdkStack extends Stack {
       options: {
         credentialsRole: this.apiGatewayRole,
         passthroughBehavior: apigw.PassthroughBehavior.WHEN_NO_TEMPLATES,
-        requestParameters: { 
+        requestParameters: {
           'integration.request.path.bucket': 'method.request.path.folder',
           'integration.request.path.object': 'method.request.path.item',
-          'integration.request.header.Accept': 'method.request.header.Accept' 
+          'integration.request.header.Accept': 'method.request.header.Accept'
         },
         integrationResponses: [{
           statusCode: '200',
           responseParameters: { 'method.response.header.Content-Type': 'integration.response.header.Content-Type'}
-        }]        
+        }]
       }
     });
 

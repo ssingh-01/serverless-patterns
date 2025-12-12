@@ -1,7 +1,7 @@
 import boto3
 import os
 from botocore.exceptions import ClientError
-    
+
 # This address must be verified with Amazon SES.
 SENDER = os.environ['SENDER']
 
@@ -9,7 +9,7 @@ SENDER = os.environ['SENDER']
 RECIPIENT = os.environ['RECIPIENT']
 
 # Specify a configuration set. If you do not want to use a configuration
-# set, comment the following variable, and the 
+# set, comment the following variable, and the
 # ConfigurationSetName=CONFIGURATION_SET argument below.
 #CONFIGURATION_SET = "ConfigSet"
 
@@ -24,7 +24,7 @@ BODY_TEXT = ("Amazon SES Test (Python)\r\n"
              "This email was sent with Amazon SES using the "
              "AWS SDK for Python (Boto)."
             )
-            
+
 # The HTML body of the email.
 BODY_HTML = """<html>
 <head></head>
@@ -36,20 +36,20 @@ BODY_HTML = """<html>
       AWS SDK for Python (Boto)</a>.</p>
 </body>
 </html>
-            """            
+            """
 
 # The character encoding for the email.
 CHARSET = "UTF-8"
 
 # Create a new SES resource and specify a region.
 client = boto3.client('ses',region_name=AWS_REGION)
- 
-    
-def handler(event, context):    
+
+
+def handler(event, context):
 # Try to send the email.
     try:
         #Provide the contents of the email.
-       
+
         response = client.send_email(
             Destination={
                 'ToAddresses': [
@@ -77,7 +77,7 @@ def handler(event, context):
             # following line
             #ConfigurationSetName=CONFIGURATION_SET,
         )
-    # Display an error if something goes wrong. 
+    # Display an error if something goes wrong.
     except ClientError as e:
         print(e.response['Error']['Message'])
     else:

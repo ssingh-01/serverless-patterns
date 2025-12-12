@@ -32,7 +32,7 @@ class EventbridgeScheduleToStepFunctionCdkPythonStack(Stack):
         scheduler_role.add_to_policy(scheduler_sf_execution_policy)
 
         ## Add schedule group
-        schedule_group = scheduler.CfnScheduleGroup(self, "my-schedule-group", 
+        schedule_group = scheduler.CfnScheduleGroup(self, "my-schedule-group",
             name="my-schedule-group",
         );
 
@@ -52,7 +52,7 @@ class EventbridgeScheduleToStepFunctionCdkPythonStack(Stack):
                         },
                         "data" : {
                             "firstName": "Pubudu",
-                            "lastName": "Jayawardana"            
+                            "lastName": "Jayawardana"
                         }
                     })
                 )

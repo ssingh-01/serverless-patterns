@@ -111,7 +111,7 @@ export class DynamicEventBridgeSchedulesStack extends cdk.Stack {
       assumedBy: new iam.ServicePrincipal('pipes.amazonaws.com'),
     });
 
- 
+
 
     usersTable.grantReadWriteData(scheduleCreator);
     usersTable.grantStreamRead(pipeRole);

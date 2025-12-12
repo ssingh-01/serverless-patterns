@@ -10,9 +10,9 @@ def lambda_handler(event, context):
     text = event['text']
 
     response = client.detect_dominant_language(
-    Text=text        
+    Text=text
     )
-    
+
     lang = response["Languages"][0]["LanguageCode"]
     print(lang)
     if lang == 'af':
@@ -225,7 +225,6 @@ def lambda_handler(event, context):
         comp_response = "The detected language (dominant language) is Chinese (Traditional)."
     else:
         comp_response = "The language (dominant language) cannot be identified. Please refer - https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html"
-    
-        
+
+
     return comp_response
-    

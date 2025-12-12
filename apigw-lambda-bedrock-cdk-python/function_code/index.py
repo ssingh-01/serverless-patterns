@@ -8,7 +8,7 @@ def handler(event, context):
     body = json.loads(event.get('body', '{}'))
     #setting defult prompt if none provided
     prompt = body.get('prompt', 'Write a text to be posted on my social media channels about how Amazon Bedrock works')
-    
+
     body = json.dumps({
         'prompt': "\n\nHuman:" + prompt + "\n\nAssistant:",
         "temperature": 0.5,

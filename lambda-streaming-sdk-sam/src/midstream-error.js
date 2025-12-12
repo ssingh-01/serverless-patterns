@@ -7,12 +7,12 @@
 * out of the Lambda function.
 *
 * The `responseStream` object implements a Node DuplexStream object that you can
-* write to using `.write()`, `pipeline()` or `.pipe()`. 
+* write to using `.write()`, `pipeline()` or `.pipe()`.
 */
 exports.handler = awslambda.streamifyResponse(
     async (event, responseStream, context) => {
 
-        // Now we're ready to start writing bytes to the stream. 
+        // Now we're ready to start writing bytes to the stream.
         const strings = [
             "This",
             "function",

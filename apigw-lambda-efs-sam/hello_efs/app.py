@@ -1,6 +1,6 @@
 import os
 import fcntl
-import json 
+import json
 
 
 # You can reference EFS files by including your local mount path, and then
@@ -18,7 +18,7 @@ def get_messages():
             fcntl.flock(msg_file, fcntl.LOCK_UN)
     except:
         messages = None
-        
+
     return messages
 
 def add_message(new_message):
@@ -34,14 +34,14 @@ def delete_messages():
         pass
 
 def lambda_handler(event, context):
-    
+
     # The files in EFS are not only persistent across executions, but if multiple
     # Lambda functions are mounted to the same EFS file system, you can read and
     # write files from either function.
-    
+
     method = event['requestContext']['http']['method']
     delete_flag = False
-    
+
     if method == 'GET':
         messages = get_messages()
     elif method == 'POST':

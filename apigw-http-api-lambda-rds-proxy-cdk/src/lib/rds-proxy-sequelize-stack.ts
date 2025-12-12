@@ -60,7 +60,7 @@ export class RdsProxySequelizeStack extends Stack {
       vpc
     });
     rdsSecurityGroup.addIngressRule(rdsProxySecurityGroup, ec2.Port.tcp(5432), 'allow db connections from the rds proxy');
-    
+
     const rdsCredentials = rds.Credentials.fromSecret(rdsSecret);
 
     const dbName = 'nflstadiums';

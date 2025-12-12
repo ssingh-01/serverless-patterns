@@ -41,10 +41,10 @@ class GlueEventBridgeLambda(Stack):
                 "state": ["TIMEOUT"]
             }
         )
-        
+
         rule.add_target(targets.LambdaFunction(lambda_fn))
 
-        # Glue job execution IAM Role      
+        # Glue job execution IAM Role
         glue_job_role = iam.Role(
             self,
             'Glue-Job-Role',
@@ -55,7 +55,7 @@ class GlueEventBridgeLambda(Stack):
          # S3 Bucket to host glue scripts
         bucket = s3.Bucket(self, self.S3_BUCKET_NAME, versioned=True, removal_policy=RemovalPolicy.DESTROY,
                     auto_delete_objects=True, block_public_access=s3.BlockPublicAccess.BLOCK_ALL)
-        
+
         # Grant read write access for glue execution IAM role for S3 bucket
         bucket.grant_read_write(glue_job_role)
 
@@ -68,9 +68,9 @@ class GlueEventBridgeLambda(Stack):
             destination_bucket=bucket,
             destination_key_prefix="glue-python-scripts"
             )
-        
+
         scriptLocation = 's3://'+bucket.bucket_name+'/glue-python-scripts/glue-streaming-job.py'
-        
+
         # Glue Streaming Job
         job = glue.CfnJob(self,'Glue-job', name = 'cdk-python-streaming-glue-job',
             role=glue_job_role.role_arn,

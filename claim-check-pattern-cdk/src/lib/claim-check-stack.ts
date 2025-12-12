@@ -46,7 +46,7 @@ export class ClaimCheckStack extends cdk.Stack {
     // Step 2: We want to put this event on our application bus. However, we don't want to put the entire payload on the bus, only the claim check.
     // Implementation: we use an EventBridge Pipe to split the payload.
     // Internally, this Pipe uses an AWS Lambda function ("claimCheckSplitLambda") as enrichment, putting the payload into DynamoDB.
-    
+
     const claimCheckApplicationBus = new events.EventBus(this, 'ClaimCheckApplicationBus', {
       eventBusName: 'ClaimCheckApplicationBus'
     });
@@ -151,7 +151,7 @@ export class ClaimCheckStack extends cdk.Stack {
       }
     });
 
-    // Send all events on claimCheckApplicationBusRule to CloudWatch Logs to demonstrate only id's are passed on bus        
+    // Send all events on claimCheckApplicationBusRule to CloudWatch Logs to demonstrate only id's are passed on bus
     const claimCheckApplicationBusRule = new events.Rule(this, 'ClaimCheckApplicationBusRule', {
       ruleName: 'claimCheckApplicationBusRule',
       eventBus: claimCheckApplicationBus,

@@ -100,4 +100,3 @@ def isNumber(x):
         return bool(0 == x*0)
     except:
         return False
-

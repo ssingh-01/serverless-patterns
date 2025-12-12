@@ -1,11 +1,11 @@
 import boto3
 import json
 import time
-#********************** CREATE LOG GROUP*********************** 
+#********************** CREATE LOG GROUP***********************
 def create_log_group(log_group_name):
     # Initialize AWS Logs client
     logs_client = boto3.client('logs')
-    
+
     try:
         # Check if the log group already exists
         logs_client.create_log_group(logGroupName=log_group_name)
@@ -16,7 +16,7 @@ def create_log_group(log_group_name):
             for log_group in response['logGroups']:
                 if log_group['logGroupName'] == log_group_name:
                     return log_group['arn']
-    
+
     except logs_client.exceptions.ResourceAlreadyExistsException:
           # Log group already exists
         response = logs_client.describe_log_groups(logGroupNamePrefix=log_group_name)
@@ -25,16 +25,15 @@ def create_log_group(log_group_name):
             for log_group in response['logGroups']:
                 if log_group['logGroupName'] == log_group_name:
                     return log_group['arn']
-    
-    
 
-#********************** ENABLE ACCESS LOGS FOR REST/HTTP API*********************** 
+
+#********************** ENABLE ACCESS LOGS FOR REST/HTTP API***********************
 def enable_access_logs(api_id, api_type, stage, destinationArn):
     # Initialize AWS clients
     apigateway_client = boto3.client('apigateway')
     apigatewayv2_client = boto3.client('apigatewayv2')
     logs_client = boto3.client('logs')
-    
+
     # Define the parameters for enabling access logs
     if api_type == 'REST':
         #print("inside rest if")
@@ -57,7 +56,7 @@ def enable_access_logs(api_id, api_type, stage, destinationArn):
                 }
             ]
         }
-        
+
         log_enable = apigateway_client.update_stage(**params)
         print("access:", log_enable)
 
@@ -72,7 +71,6 @@ def enable_access_logs(api_id, api_type, stage, destinationArn):
             }
         log_enable = apigatewayv2_client.update_stage(**params_v2)
         print("access HTTP: ", log_enable)
-
 
 
 #********************** HANDLER FUNCTION *************************************
@@ -140,7 +138,7 @@ def lambda_handler(event, context):
                                 enable_access_logs(api_id, 'REST', stage, log_group_arn)
                                 #print("after except of rest api", res1)
                                 arn=log_group_arn
-                                
+
                     except Exception as e:
                         try:
                             api_type_response_v2 = apigatewayv2_client.get_api(
@@ -161,23 +159,23 @@ def lambda_handler(event, context):
                                 except Exception as e:
                                     enable_access_logs(api_id, 'HTTP', stage, log_group_arn)
                                     arn=log_group_arn
-                                    
+
                         except apigatewayv2_client.exceptions.NotFoundException:
                             print(f'{api_id} is neither a REST API nor an HTTP API')
-                    
-                    
+
+
                     ## for 2xx metrics
                     filterPattern= '{$.Status = "200"}'
                     print(filterPattern)
-                    
+
                     arn = str(arn)
                     print("init arn:",arn)
                     log_name=arn.split(':')[-1]
-                    
+
                     if log_name == "*":
                         log_name=arn.split(':')[-2]
                     print("Final ARN :", log_name)
-                    
+
                     response = cloudwatch_log_client.put_metric_filter(
                         logGroupName=log_name,
                         filterName='CountHTTP200',
@@ -197,19 +195,19 @@ def lambda_handler(event, context):
                     )
                     time.sleep(0.2)
                     print(response)
-                    
+
                     ##for 4xx metrics
                     filterPattern= '{ ($.Status = "4*") }'
                     print(filterPattern)
-                    
+
                     arn = str(arn)
                     print("init arn:",arn)
                     log_name=arn.split(':')[-1]
-                    
+
                     if log_name == "*":
                         log_name=arn.split(':')[-2]
                     print("Final ARN :", log_name)
-                    
+
                     response = cloudwatch_log_client.put_metric_filter(
                         logGroupName=log_name,
                         filterName='CountHTTP4XX',
@@ -229,19 +227,19 @@ def lambda_handler(event, context):
                     )
                     time.sleep(0.2)
                     print(response)
-                    
+
                     ##for 5xx metrics
                     filterPattern= '{ ($.Status = "5*") }'
                     print(filterPattern)
-                    
+
                     arn = str(arn)
                     print("init arn:",arn)
                     log_name=arn.split(':')[-1]
-                    
+
                     if log_name == "*":
                         log_name=arn.split(':')[-2]
                     print("Final ARN :", log_name)
-                    
+
                     response = cloudwatch_log_client.put_metric_filter(
                         logGroupName=log_name,
                         filterName='CountHTTP5XX',
@@ -261,12 +259,10 @@ def lambda_handler(event, context):
                     )
                     time.sleep(0.2)
                     print(response)
-                    
+
         print(rest_api_ids)
         print(http_api_ids)
-        
-        
-        
+
 
         return {
             'statusCode': 200,

@@ -6,12 +6,12 @@ exports.handler = async (event) => {
     console.log(JSON.stringify(event, null, 2));
 
     var params = {
-        Bucket: event.detail.bucket.name, 
-        Key: decodeURIComponent(event.detail.object.key.replace(/\+/g, " ")), 
+        Bucket: event.detail.bucket.name,
+        Key: decodeURIComponent(event.detail.object.key.replace(/\+/g, " ")),
         Tagging: {
             TagSet: [
                 {
-                    Key: "TagAddedBy", 
+                    Key: "TagAddedBy",
                     Value: "S3EventProcessor"
                 }
             ]

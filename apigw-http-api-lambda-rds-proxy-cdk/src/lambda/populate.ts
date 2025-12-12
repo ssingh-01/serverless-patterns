@@ -17,7 +17,7 @@ exports.handler = async function (event: APIGatewayProxyEventV2): Promise<APIGat
       body: JSON.stringify(error)
     }
   }
-  
+
   return {
     statusCode: 201,
     headers: { "Content-Type": "application/json" },

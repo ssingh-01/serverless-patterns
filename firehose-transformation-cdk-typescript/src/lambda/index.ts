@@ -15,13 +15,13 @@ export const handler = async (event: FirehoseTransformationEvent, context: Conte
     for (const record of event.records) {
         const recordData = JSON.parse(Buffer.from(record.data, 'base64').toString('utf8'));
 
-        /** do some record transformation here */     
+        /** do some record transformation here */
 
-        /** 
+        /**
          *  This example assumes source data is similar to Kinesis Data Firehose console demo data
          *  simulated stock ticker data: https://docs.aws.amazon.com/firehose/latest/dev/test-drive-firehose.html
          * */
-       
+
         const oldPrice = recordData["PRICE"] - recordData["CHANGE"];
         recordData["CUSTOM_RECORDID"] = record.recordId
         recordData["CUSTOM_OLDPRICE"] = oldPrice.toFixed(2)
@@ -33,12 +33,12 @@ export const handler = async (event: FirehoseTransformationEvent, context: Conte
         });
     }
 
-    
+
     console.log(`Processing completed.  Successful records ${records.length}.`);
     console.log(`Results: ${JSON.stringify(records)}`)
-    
-    return { 
-        records: records 
+
+    return {
+        records: records
     };
 
 };

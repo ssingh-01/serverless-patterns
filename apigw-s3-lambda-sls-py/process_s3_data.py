@@ -19,4 +19,3 @@ def lambda_handler(event: S3Event, context: LambdaContext):
         result = s3.get_object(Bucket=bucket_name, Key=object_key)
         json_data = json.loads(result["Body"].read().decode())
         logger.info(f"Process the incoming data: {json_data}")
-

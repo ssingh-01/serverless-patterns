@@ -49,5 +49,5 @@ def handler(event, context):
         hosted_zone_field = describe_response['HostedZones'][0]['Id']
         hosted_zone_id = hosted_zone_field.split('/')[2]
         response_data["HostedZoneId"] = hosted_zone_id
-        
+
     send_response(event, context, response_status, response_data)

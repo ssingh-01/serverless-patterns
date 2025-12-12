@@ -59,7 +59,7 @@ export class EventbridgeSchedulerIntoEventbridgeStack extends cdk.Stack {
           },
           data: {
             firstName: 'David',
-            lastName: 'Boyne'            
+            lastName: 'Boyne'
           }
         })
       },

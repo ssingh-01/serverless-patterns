@@ -5,4 +5,3 @@ def handler(event, context):
         'statusCode': 200,
         'body': json.dumps('Hello world from Lambda')
     }
-

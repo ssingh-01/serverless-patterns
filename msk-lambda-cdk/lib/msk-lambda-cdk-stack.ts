@@ -47,7 +47,7 @@ export class MskLambdaCdkStack extends Stack {
       timeout: Duration.minutes(1),
     });
 
-    
+
     // Allow lambda to interact with MSK
     transactionHandler.role?.addManagedPolicy(
       iam.ManagedPolicy.fromAwsManagedPolicyName(

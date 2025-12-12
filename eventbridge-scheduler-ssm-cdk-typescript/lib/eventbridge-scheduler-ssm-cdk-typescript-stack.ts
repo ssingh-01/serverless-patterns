@@ -30,9 +30,9 @@ export class EventbridgeSchedulerSsmCdkTypescriptStack extends cdk.Stack {
     }));
 
     const flexibleTimeWindowProperty: CfnSchedule.FlexibleTimeWindowProperty = {
-      mode: 'OFF',    
+      mode: 'OFF',
     };
-    
+
     // schedule to run every Sunday at 2:00am
     const scheduler = new CfnSchedule(this, 'run-command', {
       scheduleExpression: 'cron(0 2 ? * SUN *)',

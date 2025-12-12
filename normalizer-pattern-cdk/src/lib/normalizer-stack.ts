@@ -10,7 +10,7 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 
 export class NormalizerStack extends cdk.Stack {
-  
+
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
@@ -28,7 +28,7 @@ export class NormalizerStack extends cdk.Stack {
     });
 
     const enrichmentWorkflow = new sfn.StateMachine(this, 'NormalizerEnrichmentWorkflow', {
-      stateMachineType: sfn.StateMachineType.EXPRESS, 
+      stateMachineType: sfn.StateMachineType.EXPRESS,
       tracingEnabled: true,
       logs: {
         destination: new logs.LogGroup(this, 'UnifyNameWorkflowLogGroup', {
@@ -50,14 +50,14 @@ export class NormalizerStack extends cdk.Stack {
               name: sfn.JsonPath.stringAt("$.body.customer.last_name"),
               data: sfn.JsonPath.stringAt("$.body.data")
             },
-          })) 
+          }))
           .when(sfn.Condition.stringEquals('$.body.source', 'systemB'), new sfn.Pass(this, 'UnifyB', {
             parameters: {
               first_name: sfn.JsonPath.stringAt("$.body.first_name"),
               name: sfn.JsonPath.stringAt("$.body.name"),
               data: sfn.JsonPath.stringAt("$.body.data")
             },
-          })) 
+          }))
           .when(sfn.Condition.stringEquals('$.body.source', 'systemC'), new sfn.Pass(this, 'Add splitter', {
             parameters: {
               splitter: " ",
@@ -110,7 +110,7 @@ export class NormalizerStack extends cdk.Stack {
       ],
     });
 
-    // Step 2: Create the pipes' execution role 
+    // Step 2: Create the pipes' execution role
     const pipeRole = new iam.Role(this, 'NormalizerRole', {
       assumedBy: new iam.ServicePrincipal('pipes.amazonaws.com'),
     });

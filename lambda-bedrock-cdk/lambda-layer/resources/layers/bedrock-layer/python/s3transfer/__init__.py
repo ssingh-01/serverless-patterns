@@ -105,7 +105,6 @@ to the user:
                          callback=ProgressPercentage('/tmp/myfile'))
 
 
-
 You can also provide a TransferConfig object to the S3Transfer
 object that gives you more fine grained control over the
 transfer.  For example:

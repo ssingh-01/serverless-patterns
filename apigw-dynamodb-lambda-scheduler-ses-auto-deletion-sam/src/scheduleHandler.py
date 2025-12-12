@@ -22,14 +22,14 @@ def lambda_handler(event, context):
                 "RoleArn": os.environ['SCHEDULER_ROLE_ARN'],
                 "Arn": "arn:aws:scheduler:::aws-sdk:ses:sendEmail",
                 "Input": "{\"Destination\": {\"ToAddresses\": [\"" + email + "\"] }, \"Message\": {\"Body\": {\"Text\": {\"Data\": \"" + description + " at " + formatted_datetime + " UTC\"}}, \"Subject\": {\"Data\": \"Reminder Email -  " + description + "\"}}, \"Source\": \"" + os.environ['SES_SENDER_IDENTITY'] + "\"}"
-            } 
+            }
 
         ## Create Schedules
 
         if record['eventName'] == 'INSERT':
 
             ## Schedule for email reminder before 10 minutes
-            
+
             email_reminder_1 = scheduler_client.create_schedule (
                 Name = reminder_id + '-reminder-before-10-minutes',
                 Target = ses_target_template,
@@ -53,13 +53,13 @@ def lambda_handler(event, context):
                 ScheduleExpression = 'at({0})'.format(formatted_datetime),
                 ActionAfterCompletion = 'DELETE'
             )
-        
+
         ## Update Schedules
 
         elif record['eventName'] == 'MODIFY':
 
             ## Schedule for email reminder before 10 minutes
-            
+
             update_email_reminder_1 = scheduler_client.update_schedule (
                 Name = reminder_id + '-reminder-before-10-minutes',
                 Target = ses_target_template,
@@ -85,7 +85,7 @@ def lambda_handler(event, context):
             )
 
         ## Delete Schedules
-            
+
         elif record['eventName'] == 'REMOVE':
 
             delete_email_reminder_1 = scheduler_client.delete_schedule(
@@ -102,4 +102,4 @@ def lambda_handler(event, context):
         return {
                 "statusCode": 200,
                 "body": json.dumps("Reminders Created Successfully")
-            }   
+            }

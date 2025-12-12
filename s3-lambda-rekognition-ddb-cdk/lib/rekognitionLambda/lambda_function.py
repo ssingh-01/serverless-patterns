@@ -4,7 +4,6 @@ import json
 import os
 
 
-
 def callRekognition(bucket_name,file_name):
     rekognition_client = boto3.client('rekognition')
     response = rekognition_client.detect_labels(Image={'S3Object':{'Bucket':bucket_name,'Name':file_name}})
@@ -23,4 +22,3 @@ def lambda_handler(event, context):
     file_name = s3_event['object']['key']
     response = callRekognition(bucket_name,file_name)
     writeDynamoDB(file_name, response)
-

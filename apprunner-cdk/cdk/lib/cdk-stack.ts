@@ -24,7 +24,7 @@ export class CdkStack extends Stack {
       }),
       cpu: Cpu.ONE_VCPU,
       memory: Memory.TWO_GB
-    });    
+    });
 
     new CfnOutput(this, 'AppRunnerServiceARN', { value: appRunnerService.serviceArn });
     new CfnOutput(this, 'AppRunnerServiceURL', { value: `https://${appRunnerService.serviceUrl}`});

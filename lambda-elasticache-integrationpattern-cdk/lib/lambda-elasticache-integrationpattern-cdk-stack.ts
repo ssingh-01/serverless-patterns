@@ -19,7 +19,7 @@ export class LambdaElasticacheIntegrationpatternCdkStack extends Stack {
           ],
         });
 
-      //get default or any private vpc 
+      //get default or any private vpc
       const defaultvpc = ec2.Vpc.fromLookup(this, 'ElastiCacheVPC', {
         vpcName: "Default", // can be configured where ElastiCache is deployed
         isDefault: true
@@ -27,14 +27,14 @@ export class LambdaElasticacheIntegrationpatternCdkStack extends Stack {
 
       //security group for lambda vpc access
       const lambdasecuritygroup = new ec2.SecurityGroup(this, 'LambdaVPC-SG',{
-        vpc:defaultvpc, 
+        vpc:defaultvpc,
         allowAllOutbound: true,
         description: 'Security group for lambda to access Redis'
       });
-      
+
       //get predefined securitygroup
       const redissecuritygroup = new ec2.SecurityGroup(this, 'Redis-SG',{
-        vpc:defaultvpc, 
+        vpc:defaultvpc,
         allowAllOutbound: true,
         description: 'Security group for Redis'
       });
@@ -65,7 +65,7 @@ export class LambdaElasticacheIntegrationpatternCdkStack extends Stack {
       clusterName: 'sample-redis' ,
       vpcSecurityGroupIds: [redissecuritygroup.securityGroupId]
     });
-    
+
     // Define this redis cluster is depends on redis subnet group created first
     redisCluster.node.addDependency(redisSubnetGroup);
 

@@ -13,9 +13,9 @@ sns = boto3.client('sns')
 @tracer.capture_lambda_handler
 def lambda_handler(event, context):
 
-    now = datetime.now()                                        
-    date = "%m/%d/%Y"                                           
-    time = "%H:%M"                                          
+    now = datetime.now()
+    date = "%m/%d/%Y"
+    time = "%H:%M"
     current_time = now.strftime(date+" "+time)
     message = "This message was sent: " + current_time
 
@@ -28,5 +28,4 @@ def lambda_handler(event, context):
     return {
         'statusCode': 200,
         'body': json.dumps(message)
-    } 
-
+    }

@@ -15,7 +15,7 @@ export class EbSqsEcsStack extends Stack {
     const queue = new sqs.Queue(this, 'EbSqsEcsQueue', {
       visibilityTimeout: Duration.seconds(300)
     });
-    
+
     //Create Event bus and rule
     var custom_bus = new events.EventBus(this, "bus", {
       "eventBusName": "test-bus-cdk"
@@ -32,7 +32,7 @@ export class EbSqsEcsStack extends Stack {
       "description": "URL of SQS Queue",
       "value": queue.queueUrl
     });
-    
+
     //Create ECS cluster
     const natGatewayProvider = ec2.NatProvider.instance({
       instanceType: new ec2.InstanceType("t3.nano"),
@@ -45,7 +45,7 @@ export class EbSqsEcsStack extends Stack {
 
     const cluster = new ecs.Cluster(this, "Cluster", { vpc });
     //End- Create ECS cluster
-    
+
     // Create a task role that will be used within the container
     const EcsTaskRole = new iam.Role(this, "EcsTaskRole", {
       assumedBy: new iam.ServicePrincipal("ecs-tasks.amazonaws.com"),
@@ -61,7 +61,7 @@ export class EbSqsEcsStack extends Stack {
           }),
         ],
       })
-    );    
+    );
 
     // Create task definition
     const fargateTaskDefinition = new ecs.FargateTaskDefinition(
@@ -81,7 +81,7 @@ export class EbSqsEcsStack extends Stack {
 
     // Create container from local `Dockerfile`
     const appContainer = fargateTaskDefinition.addContainer("Container", {
-      image: ecs.ContainerImage.fromAsset("./python-app"), 
+      image: ecs.ContainerImage.fromAsset("./python-app"),
       environment: {
           queueUrl: queue.queueUrl,
           region: process.env.CDK_DEFAULT_REGION!,
@@ -95,7 +95,7 @@ export class EbSqsEcsStack extends Stack {
       taskDefinition: fargateTaskDefinition,
       desiredCount: 0,
     });
-    
+
     // Configure task auto-scaling
     const scaling = service.autoScaleTaskCount({
       minCapacity: 0,
@@ -112,9 +112,9 @@ export class EbSqsEcsStack extends Stack {
         { lower: 1, change: +1 },
       ],
     });
-    
 
-    
-    
+
+
+
   }
 }

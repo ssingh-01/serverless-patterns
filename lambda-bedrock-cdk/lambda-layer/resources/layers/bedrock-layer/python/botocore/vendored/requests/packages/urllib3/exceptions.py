@@ -10,7 +10,6 @@ class HTTPWarning(Warning):
     pass
 
 
-
 class PoolError(HTTPError):
     "Base exception for errors caused within a pool."
     def __init__(self, pool, message):

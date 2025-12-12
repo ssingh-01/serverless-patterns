@@ -95,7 +95,7 @@ class ApigwLambdaSagemakerJumpstartendpointStack(Stack):
                             string_value=endpoint.endpoint_name)
 
         # Create a Lambda function to invoke the SageMaker endpoint
-        lambda_function = _lambda.Function( 
+        lambda_function = _lambda.Function(
         self,
         "InvokeSagemakerEndpointLambda",
         function_name="InvokeSagemakerEndpointLambda",
@@ -178,4 +178,3 @@ class ApigwLambdaSagemakerJumpstartendpointStack(Stack):
 
         # Add dependency between Lambda function and API Gateway
         api.node.add_dependency(lambda_function)
-

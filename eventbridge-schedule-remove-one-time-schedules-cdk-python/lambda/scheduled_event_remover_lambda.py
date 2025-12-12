@@ -4,7 +4,6 @@ import boto3
 import os
 
 
-
 import datetime
 from dateutil import parser
 
@@ -20,7 +19,7 @@ def lambda_handler(event, context):
     response = scheduler.list_schedules()
     for schedule in response['Schedules']:
         print(schedule)
-        print(schedule['Name'])    
+        print(schedule['Name'])
         if "myscheduleonetime" in schedule['Name']:
             print("###############################scheduler###############################")
             print(scheduler.get_schedule(Name=schedule['Name']))
@@ -36,7 +35,7 @@ def lambda_handler(event, context):
                 diff = date1 - date2
                 print(diff)
                 print(diff.days)
-                if diff.days > 7:           
+                if diff.days > 7:
                      print("schedule is past the scheduled date by 7 seven days and criteria fullfilled to delete")
                      scheduler.delete_schedule(Name=schedule['Name'])
                      sns.publish(TopicArn=mysnstopicarn,Message="scheduler event is deleted")
@@ -45,6 +44,3 @@ def lambda_handler(event, context):
          'statusCode': 200,
          'body': json.dumps('Completed Eventbridge Schedules with past date removed successfully using Lambda!')
     }
-    
-    
-

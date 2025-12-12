@@ -26,7 +26,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
         ##########################################################################
         #   Getting Accound ID and Region as variables                           #
         ##########################################################################
-        
+
         self._accountId = os.environ["CDK_DEFAULT_ACCOUNT"]
         self._region = os.environ["CDK_DEFAULT_REGION"]
 
@@ -53,8 +53,8 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
         )
         ##########################################################################
         #   Log Group                                                           #
-        ##########################################################################  
-        
+        ##########################################################################
+
         # Configure log group for short retention
         logGroup = logs.CfnLogGroup(self, "LogGroup",
             log_group_name="logGroup",
@@ -63,8 +63,8 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
 
         ##########################################################################
         #   Dynamo DB                                                            #
-        ##########################################################################  
-        
+        ##########################################################################
+
         # Dynamo DB
         table = dynamodb.Table(self, "EventTable",
         partition_key=dynamodb.Attribute(name="eventId", type=dynamodb.AttributeType.STRING),
@@ -74,7 +74,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
 
         ##########################################################################
         #   Secrets - Generated for Endpoint Auth                                #
-        ##########################################################################  
+        ##########################################################################
 
         # Secret for username
         secretUsername = secretsmanager.Secret(self, "authUsername",
@@ -96,7 +96,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
 
         ##########################################################################
         #   Roles                                                                #
-        ##########################################################################   
+        ##########################################################################
 
         # API GW to SQS Role
         ApiGwToSqsRole = iam.Role(
@@ -149,7 +149,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
                             'dynamodb:DescribeLimits',
                             'dynamodb:DescribeTimeToLive',
                             'dynamodb:Get*',
-                            'dynamodb:PutItem',               
+                            'dynamodb:PutItem',
                         ],
                         resources=[table.table_arn],
                     ),
@@ -157,7 +157,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
                         actions=[
                             'logs:CreateLogGroup',
                             'logs:CreateLogStream',
-                            'logs:PutLogEvents',             
+                            'logs:PutLogEvents',
                         ],
                         resources=['*'],
                     ),
@@ -165,13 +165,13 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
                         actions=[
                             'sqs:ReceiveMessage',
                             'sqs:DeleteMessage',
-                            'sqs:GetQueueAttributes',             
+                            'sqs:GetQueueAttributes',
                         ],
                         resources=[queueBufferingQueue.queue_arn],
                     ),
                     iam.PolicyStatement(
                         actions=[
-                            'sqs:SendMessage',        
+                            'sqs:SendMessage',
                         ],
                         resources=[queueDlq.queue_arn],
                     ),
@@ -195,13 +195,13 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
                         actions=[
                             'logs:CreateLogGroup',
                             'logs:CreateLogStream',
-                            'logs:PutLogEvents',             
+                            'logs:PutLogEvents',
                         ],
                         resources=['*'],
                     ),
                     iam.PolicyStatement(
                         actions=[
-                            'secretsmanager:GetSecretValue',           
+                            'secretsmanager:GetSecretValue',
                         ],
                         resources=[
                             secretUsername.secret_arn,
@@ -225,15 +225,15 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
             code=lambda_.Code.from_asset("lambda/sqs-handler/"),
             role=SqsHandlerLambdaExecutionRole,
             layers  = [pwrToolsLayer],
-            environment={ 
+            environment={
                 "dynamo_db_name": table.table_name,
              },
             function_name="SqsHandlerFunction",
             )
-        
+
         # Add SQS as event source to trigger Lambda
         fnSqsHandler.add_event_source(eventsources.SqsEventSource(queueBufferingQueue))
-        
+
         # Lambda - AuthorizerFunction
         fnAuthorizer = lambda_.Function(self, "AuthorizerFunction",
             runtime=lambda_.Runtime.PYTHON_3_10,
@@ -241,7 +241,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
             code=lambda_.Code.from_asset("lambda/authorizer/"),
             role=AuthorizationLambdaRole,
             layers  = [pwrToolsLayer],
-            environment={ 
+            environment={
                 "usernameSecretArn": secretUsername.secret_arn,
                 "passwordSecretArn": secretPassword.secret_arn,
              },
@@ -251,8 +251,8 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
 
         ##########################################################################
         #   API GW                                                               #
-        ##########################################################################  
-               
+        ##########################################################################
+
         # API GW v2 HTTP API
         Apigwv2 =  apigwv2.CfnApi(
             self,'HttpToSqs',
@@ -266,7 +266,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
             name='HttpToSqs',
             protocol_type='HTTP',
         )
-       
+
         # API GW v2 Stage
         stage = apigwv2.CfnStage(self, 'HttpToSqsStage',
             api_id=Apigwv2.ref,
@@ -277,7 +277,7 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
                 format='{ "requestId":"$context.requestId", "ip": "$context.identity.sourceIp", "requestTime":"$context.requestTime", "httpMethod":"$context.httpMethod","routeKey":"$context.routeKey", "status":"$context.status","protocol":"$context.protocol", "responseLength":"$context.responseLength" }'
             ),
         )
-    
+
         # API GW v2 Integration
         httpApiIntegSqsSendMessage =apigwv2.CfnIntegration(
             self, 'httpApiIntegSqsSendMessage',
@@ -291,12 +291,12 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
             },
             credentials_arn=ApiGwToSqsRole.role_arn,
         )
-        
+
         # API GW v2 Authorizer
         authorizer = apigwv2.CfnAuthorizer(self, "ApiGwAuthorizer",
             api_id=Apigwv2.ref,
             authorizer_type="REQUEST",
-            name="AuthorizerFunction", 
+            name="AuthorizerFunction",
             authorizer_uri = "arn:aws:apigateway:" + self._region + ":lambda:path/2015-03-31/functions/" + fnAuthorizer.function_arn + "/invocations",
             authorizer_payload_format_version = "2.0",
             authorizer_result_ttl_in_seconds = 0,
@@ -317,13 +317,13 @@ class ApigwSqsLambdaDdbCdkStack(Stack):
         fnAuthorizer.add_permission("apigateway.amazonaws.com",
             principal=principal,
             source_arn =  "arn:aws:execute-api:" + self._region + ":" + self._accountId + ":" + Apigwv2.attr_api_id + "/authorizers/*",
-        )      
+        )
 
         ##########################################################################
         #   Output                                                               #
-        ##########################################################################  
+        ##########################################################################
 
         CfnOutput(self, "HttpApiEndpoint",
-        description="API Endpoint", 
+        description="API Endpoint",
             value=Apigwv2.attr_api_endpoint,
         )

@@ -44,13 +44,13 @@ export class EventBridgeCDKStateMachineStack extends cdk.Stack {
     executionFunction.addRetry({ errors: ['Failure Exception'], maxAttempts: 1 });
     executionFunction.addCatch(failureCallback, {
       resultPath: "$.message.errorMessage"});
-    
+
     executionFunction.next(
       new sfn.Choice(this, 'Does execution successfull?')
         .when(sfn.Condition.stringEquals('$.processedInput.transactionStatus', 'completed'), succeeded)
         .otherwise(failureCallback)
     );
-  
+
     const stateMachine = new sfn.StateMachine(this, 'EventBridgeCDKStateMachine', {
       stateMachineName: 'EventBridgeCDKStateMachine',
       definition: executionFunction
@@ -74,7 +74,7 @@ export class EventBridgeCDKStateMachineStack extends cdk.Stack {
 
     // Create Aysnc dlq Queue
     const aysncdlqQueue = new sqs.Queue(this, 'aysncdlqQueue');
-        
+
     eventRule.addTarget(new targets.SfnStateMachine(stateMachine, {
         deadLetterQueue: aysncdlqQueue, // Optional: add a dead letter queue
         maxEventAge: cdk.Duration.hours(2), // Optional: set the maxEventAge retry policy

@@ -23,7 +23,7 @@ export class KvsRekognitionStack extends Stack {
 
     const connectedHomeEventNotification = new sns.Topic(this, 'connected-home-topic', {
      topicName: 'connected-home-topic',
-     displayName: 'Connected_Home_Notifications' 
+     displayName: 'Connected_Home_Notifications'
     })
 
     const streamProcessorPolicy = new iam.Policy(this, 'kinesis-video-read', {

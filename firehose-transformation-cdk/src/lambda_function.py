@@ -9,10 +9,10 @@ def lambda_handler(event, context):
     for record in event['records']:
         print(record['recordId'])
         payload = base64.b64decode(record['data']).decode('utf-8')
-        
+
         # Do custom processing on the payload here
         print("payload: " + str(payload))
-        
+
         output_record = {
             'recordId': record['recordId'],
             'result': 'Ok',

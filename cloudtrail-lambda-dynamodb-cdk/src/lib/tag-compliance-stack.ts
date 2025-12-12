@@ -15,11 +15,11 @@ export class TagComplianceStack extends cdk.Stack {
     const table = new dynamodb.Table(this, 's3ObjectsTable', {
       tableName: 's3-objects-table',
       partitionKey: {
-        name: 'object_arn', 
+        name: 'object_arn',
         type: dynamodb.AttributeType.STRING
       },
       stream: dynamodb.StreamViewType.NEW_IMAGE,
-      removalPolicy: cdk.RemovalPolicy.DESTROY 
+      removalPolicy: cdk.RemovalPolicy.DESTROY
     });
 
     const cloudtrail_bucket = new s3.Bucket(this, 'objectCreationLogs', {// name may be changed, need to make sure bucket name doesn't already exist
@@ -68,7 +68,7 @@ export class TagComplianceStack extends cdk.Stack {
 
 
     trail.addEventSelector(
-      cloudtrail.DataResourceType.S3_OBJECT, 
+      cloudtrail.DataResourceType.S3_OBJECT,
       ['arn:aws:s3:::'],
       {
         readWriteType: cloudtrail.ReadWriteType.WRITE_ONLY,
@@ -100,7 +100,7 @@ export class TagComplianceStack extends cdk.Stack {
       resources: [table.tableArn]
     });
 
-    // allows lambda to read s3 bucket objects 
+    // allows lambda to read s3 bucket objects
     const lambdaS3Read = new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
       actions: [

@@ -6,7 +6,7 @@ import { S3LambdaDynamodbCdkStack } from '../lib/s3-lambda-dynamodb-cdk-stack';
 
 const app = new cdk.App();
 
-new S3LambdaDynamodbCdkStack(app, 'S3LambdaDynamodbCdkStack', {  
+new S3LambdaDynamodbCdkStack(app, 'S3LambdaDynamodbCdkStack', {
   /* If you don't specify 'env', this stack will be environment-agnostic.
    * Account/Region-dependent features and context lookups will not work,
    * but a single synthesized template can be deployed anywhere. */

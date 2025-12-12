@@ -6,16 +6,16 @@ const { print } = graphql;
 const createTodo = gql`
     mutation MyMutation(
         $orderId: ID!,
-		    $status: Status!,
-		    $prevStatus: Status,
-		    $updatedAt: AWSDateTime!
+        $status: Status!,
+        $prevStatus: Status,
+        $updatedAt: AWSDateTime!
     ) {
       publishStatusUpdate(
         orderId: $orderId,
-		    status: $status,
-		    prevStatus: $prevStatus,
-		    updatedAt: $updatedAt
-		  ) {
+        status: $status,
+        prevStatus: $prevStatus,
+        updatedAt: $updatedAt
+      ) {
         orderId
         prevStatus
         status

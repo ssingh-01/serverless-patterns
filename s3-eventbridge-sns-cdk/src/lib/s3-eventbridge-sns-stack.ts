@@ -18,7 +18,7 @@ export class S3EventbridgeSnsStack extends Stack {
 
     //Create SNS Topic
     const mySnsTopic = new Topic(this, 'my-sns-topic');
-    
+
     //Create EventBridge Rule
     const rule = new events.Rule(this, 'rule', {
       eventPattern: {

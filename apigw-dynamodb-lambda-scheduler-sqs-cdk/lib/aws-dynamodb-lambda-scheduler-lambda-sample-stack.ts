@@ -171,7 +171,7 @@ export class AwsDynamodbLambdaSchedulerLambdaSampleStack extends cdk.Stack {
 
     eventBridgeConsumerLambda.addToRolePolicy(deleteSchedulerCustomStatement);
     eventBridgeConsumerLambda.addToRolePolicy(passRoleCustomStatement);
-    
+
     eventBridgeProducerLambda.addToRolePolicy(createSchedulerCustomStatement);
     eventBridgeProducerLambda.addToRolePolicy(passRoleCustomStatement);
 

@@ -20,12 +20,12 @@ def lambda_handler(event, context):
         # Parse the CSV file
         csv_reader = csv.DictReader(csv_data)
         for row in csv_reader:
-            
+
             name = row['name']
             email = row['email']
-            
+
             item = {
-                
+
                 'name': row['name'],
                 'email': row['email']
             }

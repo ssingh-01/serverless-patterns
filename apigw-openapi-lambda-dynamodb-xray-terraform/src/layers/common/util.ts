@@ -15,30 +15,30 @@ import { customAlphabet } from 'nanoid';
 
 // Logger
 const logger = new Logger({
-	persistentLogAttributes: {
-		aws_account_id: process.env.ACCOUNT_ID,
-		aws_region: process.env.AWS_REGION,
-		project: process.env.PROJECT,
-	},
-	environment: process.env.ENVIRONMENT,
-	serviceName: process.env.SERVICE_NAME,
+  persistentLogAttributes: {
+    aws_account_id: process.env.ACCOUNT_ID,
+    aws_region: process.env.AWS_REGION,
+    project: process.env.PROJECT,
+  },
+  environment: process.env.ENVIRONMENT,
+  serviceName: process.env.SERVICE_NAME,
 });
 
 // X-Ray Tracer
 const tracer = new Tracer({
-	serviceName: process.env.SERVICE_NAME,
+  serviceName: process.env.SERVICE_NAME,
 });
 
 const marshallOptions = {
-	convertEmptyValues: false,
+  convertEmptyValues: false,
 };
 
 const translateConfig = { marshallOptions };
 
 // DynamoDB SDK Client
 const DocumentClient = DynamoDBDocumentClient.from(
-	tracer.captureAWSv3Client(new DynamoDBClient({ region: process.env.AWS_REGION })),
-	translateConfig
+  tracer.captureAWSv3Client(new DynamoDBClient({ region: process.env.AWS_REGION })),
+  translateConfig
 );
 
 // Instrument DynamoDB Calls
@@ -46,22 +46,22 @@ const DocumentClient = DynamoDBDocumentClient.from(
 
 // Instantiate a table
 const customerTable = new Table({
-	// Specify table name (used by DynamoDB)
-	name: String(process.env.CUSTOMER_DDB_NAME),
+  // Specify table name (used by DynamoDB)
+  name: String(process.env.CUSTOMER_DDB_NAME),
 
-	// Define partition keys, sort keys and indexes
-	partitionKey: 'pk',
-	sortKey: 'sk',
+  // Define partition keys, sort keys and indexes
+  partitionKey: 'pk',
+  sortKey: 'sk',
 
-	// Add the DocumentClient
-	DocumentClient,
+  // Add the DocumentClient
+  DocumentClient,
 });
 
 // Response Headers
 const responseHeaders = {
-	'Access-Control-Allow-Origin': '*', // Required for CORS support to work
-	'Access-Control-Allow-Credentials': true, // Required for cookies, authorization headers with HTTPS
-	'Content-Type': 'application/json',
+  'Access-Control-Allow-Origin': '*', // Required for CORS support to work
+  'Access-Control-Allow-Credentials': true, // Required for cookies, authorization headers with HTTPS
+  'Content-Type': 'application/json',
 };
 
 // DynamoDB Partition Identifier Prefixes
@@ -69,7 +69,7 @@ const CUSTOMER_PARTITION_PREFIX = 'C';
 
 // Generate DynamoDB composite key
 function generateDynamodbKey(...params: string[]) {
-	return params.join('#');
+  return params.join('#');
 }
 
 // Pagination: Page Size. Example 20 items per page
@@ -80,8 +80,8 @@ const PAGE_SIZE = 25;
  * @returns
  */
 async function generateCustomerId() {
-	const nanoid = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', 15);
-	return nanoid();
+  const nanoid = customAlphabet('0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', 15);
+  return nanoid();
 }
 
 /**
@@ -91,22 +91,22 @@ async function generateCustomerId() {
  * @returns
  */
 function getApiResponseObj(code: number, body: any) {
-	return {
-		statusCode: code,
-		body: JSON.stringify(body),
-		headers: responseHeaders,
-	};
+  return {
+    statusCode: code,
+    body: JSON.stringify(body),
+    headers: responseHeaders,
+  };
 }
 
 // Exports
 export {
-	logger,
-	tracer,
-	customerTable,
-	responseHeaders,
-	CUSTOMER_PARTITION_PREFIX,
-	PAGE_SIZE,
-	generateDynamodbKey,
-	generateCustomerId,
-	getApiResponseObj,
+  logger,
+  tracer,
+  customerTable,
+  responseHeaders,
+  CUSTOMER_PARTITION_PREFIX,
+  PAGE_SIZE,
+  generateDynamodbKey,
+  generateCustomerId,
+  getApiResponseObj,
 };

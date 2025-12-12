@@ -86,7 +86,7 @@ class AmazonSqsIntegrationWithRedshiftStack(Stack):
             receive_message_wait_time_seconds=0,
             visibility_timeout=30,
         )
-        
+
         cluster_arn = Stack.of(self).format_arn(
             service="redshift",
             resource_name="pipestarget",
@@ -105,7 +105,7 @@ class AmazonSqsIntegrationWithRedshiftStack(Stack):
             resource="dbuser",
             arn_format=ArnFormat.COLON_RESOURCE_NAME
         )
-        
+
         policy = iam.PolicyDocument(
             statements=[
                 iam.PolicyStatement(

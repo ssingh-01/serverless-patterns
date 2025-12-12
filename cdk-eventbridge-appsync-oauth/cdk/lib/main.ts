@@ -59,7 +59,7 @@ export class MainStack extends Stack {
           }
         ]
       }
-    }) 
+    })
 
     authorizerFunction.addPermission("AppSyncInvokeLambdaPermission", {
       principal: new IAM.ServicePrincipal("appsync.amazonaws.com"),

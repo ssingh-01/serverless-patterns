@@ -22,7 +22,7 @@ exports.handler = async function(event, context) {
 
   // This is for demo purposes only.
   // This check is probably not valuable in production.
-  if((headers && headers['X-Forwarded-Proto'] === 'https') 
+  if((headers && headers['X-Forwarded-Proto'] === 'https')
     || (queryStringParameters && queryStringParameters.proto === 'https')) {
     return createAuthorizedResponse(methodArn);
   } else {

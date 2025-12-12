@@ -71,7 +71,7 @@ def get_generated_text(modelId, response):
         generated_text = response.get("generations")[0].get("text")
     elif provider == "meta":
         generated_text = response.get("generation")
-    
+
     return generated_text
 
 
@@ -114,13 +114,13 @@ def call_llm(table, connection_id, apig_management_client, parameters, prompt):
         bedrock_client = boto3.client(service_name='bedrock-runtime', region_name=AWS_REGION)
 
     response = bedrock_client.invoke_model_with_response_stream(
-        body=json.dumps(body), 
-        modelId=modelId, 
-        accept='application/json', 
+        body=json.dumps(body),
+        modelId=modelId,
+        accept='application/json',
         contentType='application/json'
     )
     stream = response.get('body')
-    
+
     if stream:
         for event in stream:
             chunk = event.get('chunk')
@@ -141,7 +141,7 @@ def call_llm(table, connection_id, apig_management_client, parameters, prompt):
         # send a message to indicate end of LLM response
         end_msg = "<End of LLM response>"
         post_to_websockets(apig_management_client, connection_id, end_msg, table)
-                
+
     return status_code
 
 

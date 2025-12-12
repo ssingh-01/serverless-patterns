@@ -42,6 +42,6 @@ class VsamToDynamoStack(Stack):
         )
 
         dynamoTable.grant_write_data(lambda_fn)
-        
+
         queue.grant_consume_messages(lambda_fn)
         lambda_fn.add_event_source(_event.SqsEventSource(queue))

@@ -43,7 +43,7 @@ class FirehoseTransformationCdkStack(Stack):
 
         #tranformation Lambda function
         transformation_lambda = lambda_.Function(
-            self, 
+            self,
             id='TransformationLambdaCdk',
             runtime=lambda_.Runtime.PYTHON_3_9,
             code=lambda_.Code.from_asset('src'),
@@ -79,8 +79,8 @@ class FirehoseTransformationCdkStack(Stack):
                 "s3:ListBucketMultipartUploads",
                 "s3:PutObject"],
         ))
-        
-        #add KMS permission to Firehose role 
+
+        #add KMS permission to Firehose role
         firehose_role.add_to_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             resources=[firehose_kms_key.key_arn],
@@ -88,11 +88,11 @@ class FirehoseTransformationCdkStack(Stack):
                "kms:GenerateDataKey"],
         ))
 
-        #add Lambda permission to Firehose role 
+        #add Lambda permission to Firehose role
         firehose_role.add_to_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             resources=[transformation_lambda.function_arn],
-            actions=["lambda:InvokeFunction", 
+            actions=["lambda:InvokeFunction",
                "lambda:GetFunctionConfiguration"],
         ))
 
@@ -122,7 +122,7 @@ class FirehoseTransformationCdkStack(Stack):
                         parameter_value=transformation_lambda.function_arn
                         )]
                     )]
-                )   
+                )
             )
         )
 
@@ -134,4 +134,3 @@ class FirehoseTransformationCdkStack(Stack):
 app = App()
 FirehoseTransformationCdkStack(app, "FirehoseTransformationCdkStack")
 app.synth()
-

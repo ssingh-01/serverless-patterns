@@ -12,13 +12,12 @@ env = {"region": region_name}
 # Here we are using Flan T5 XL Model
 MODEL_ID = "huggingface-text2text-flan-t5-xl"
 
-# Change the instance type to match your model. 
+# Change the instance type to match your model.
 # For GPU Service Quota related issues, please raise a quota request from AWS console
 INFERENCE_INSTANCE_TYPE = "ml.g5.2xlarge"
 
 # Name of the stack:
 STACK_NAME = "apigw-lambda-sagemaker-jumpstartendpoint-stack"
-
 
 
 MODEL_INFO = get_sagemaker_uris(model_id=MODEL_ID,

@@ -7,7 +7,7 @@ import * as iam from 'aws-cdk-lib/aws-iam';
 export class CdkLambdaSchedulerSesStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
-    
+
     const senderEmail = new cdk.CfnParameter(this, 'SenderEmail', {
       type: 'String',
       description: 'Email ID of the sender who would send reminder emails using SES',
@@ -27,7 +27,7 @@ export class CdkLambdaSchedulerSesStack extends cdk.Stack {
     });
     schedulerPolicy.attachToRole(schedulerRole);
     const role = new iam.Role(this, 'LambdaFunctionRole', {
-      
+
       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com')
     });
     role.addManagedPolicy(iam.ManagedPolicy.fromAwsManagedPolicyName('AmazonEventBridgeSchedulerFullAccess'));
@@ -37,7 +37,7 @@ export class CdkLambdaSchedulerSesStack extends cdk.Stack {
       runtime: lambda.Runtime.PYTHON_3_11,
       handler: 'eventbridge_scheduler.lambda_handler',
       code: lambda.Code.fromAsset(path.join(__dirname, '../scheduler_function'), {
-        bundling: { 
+        bundling: {
           image: lambda.Runtime.PYTHON_3_11.bundlingImage,
           command: [
             'bash', '-c',

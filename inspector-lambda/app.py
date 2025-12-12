@@ -37,7 +37,7 @@ class InspectorCdkStack(Stack):
 
         # S3 bucket that stores inspector initial scans and inspector findings
         inspector_results_bucket = s3.Bucket(
-            self, 
+            self,
             "InspectorResultsBucket",
             removal_policy=RemovalPolicy.DESTROY,
             auto_delete_objects=True,
@@ -65,7 +65,7 @@ class InspectorCdkStack(Stack):
 
          #Initial Scans Processing Lambda function
         inspector_initial_scan_lambda = _lambda.Function(
-            self, 
+            self,
             id='InspectorInitialScanLambda',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src'),
@@ -77,7 +77,7 @@ class InspectorCdkStack(Stack):
 
         #Findings Processing Lambda function
         inspector_findings_lambda = _lambda.Function(
-            self, 
+            self,
             id='InspectorFindingsLambda',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src'),
@@ -89,7 +89,7 @@ class InspectorCdkStack(Stack):
 
         #EventBridge Initial Scan Rule
         init_scan_rule = events.Rule(
-            self, "InspectorInitialScanRule"        
+            self, "InspectorInitialScanRule"
             )
 
         #add event pattern to rule

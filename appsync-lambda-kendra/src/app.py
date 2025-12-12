@@ -11,7 +11,7 @@ def lambda_handler(event, context):
         QueryText=query_text,
         IndexId=index_id
     )
-    
+
     # Process the response
     results = []
     for result in response['ResultItems']:
@@ -20,7 +20,7 @@ def lambda_handler(event, context):
             result_item = {
                 'AnswerText': result['DocumentExcerpt']['Text'],
             }
-            
+
             # Add the result item to the results
             results.append(result_item)
 

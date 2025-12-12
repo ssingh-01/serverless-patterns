@@ -13,9 +13,9 @@ translate_client = boto3.client("translate")
 output_bucket = os.environ['DESTINATION_BUCKET']
 
 def lambda_handler(event, context):
-    
+
     print(event)
-    
+
     # Get the s3 bucket name
     bucket_name = event["Records"][0]["s3"]["bucket"]["name"]
     # Get the file name

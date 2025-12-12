@@ -10,7 +10,7 @@ from aws_cdk import (
     aws_pipes as pipes,
     aws_secretsmanager as sm,
     RemovalPolicy as RP,
-    
+
 )
 
 import os
@@ -157,7 +157,7 @@ class AmazonmqToRedshift(Stack):
             receive_message_wait_time_seconds=0,
             visibility_timeout=30,
         )
-        
+
         cluster_arn = Stack.of(self).format_arn(
             service="redshift",
             resource_name="pipestarget",

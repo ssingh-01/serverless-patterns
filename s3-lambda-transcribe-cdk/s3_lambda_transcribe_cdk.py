@@ -55,7 +55,7 @@ class TriggerTranscribe(Construct):
                                                                                  )
                                                          ]
                                                          )
-        
+
         # Add Trigger and Environment Variable
         trigger_transcription_trigger.add_event_source(eventsources.S3EventSource(self.input_bucket, events=[s3.EventType.OBJECT_CREATED]))
         trigger_transcription_trigger.add_environment('DESTINATION_BUCKET', self.destination_bucket.bucket_name)

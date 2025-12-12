@@ -2,7 +2,7 @@ from aws_cdk import (
     aws_lambda as lambda_,
     aws_kinesis as kinesis,
     aws_lambda_event_sources as event_sources,
-    Stack, 
+    Stack,
     Duration
 )
 from constructs import Construct
@@ -17,7 +17,7 @@ class SvlslandStack(Stack):
             handler_code = fp.read()
 
         kinesis_stream = kinesis.Stream(self, "SampleStream")
-        
+
         lambdaFn = lambda_.Function(
             self, 'sampleFn',
             handler='index.lambda_handler',
@@ -27,11 +27,11 @@ class SvlslandStack(Stack):
         )
 
         kinesis_stream.grant_read(lambdaFn)
-        
+
         kinesis_event_source = event_sources.KinesisEventSource(
             stream=kinesis_stream,
             starting_position=lambda_.StartingPosition.LATEST,
             batch_size=1
         )
-        
+
         lambdaFn.add_event_source(kinesis_event_source)

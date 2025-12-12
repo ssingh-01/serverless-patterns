@@ -40,15 +40,14 @@ def delete_sqs_message(receipt_handle):
 messages = read_sqs()
 print(f"Found messages {messages}")
 #size = len(inp_lst)
-if messages is None: 
-    print("No messages in the queue")   
+if messages is None:
+    print("No messages in the queue")
 else:
     for message in messages:
     # Take custom actions based on the message contents
         print(f"Activating {message}")
         print(f"Hello")
 
-        # Delete Message 
+        # Delete Message
         delete_sqs_message(message['ReceiptHandle'])
         print(f"Finished for {message}")
-       

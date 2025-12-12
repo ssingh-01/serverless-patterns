@@ -37,13 +37,13 @@ class EventBridgeCodeBuildSNSStack(Stack):
                 timeout=cdk.Duration.hours(1),
                 build_spec=aws_codebuild.BuildSpec.from_object({
                     "version": "0.2",
-                    "phases": {    
+                    "phases": {
                         "install": {
                             "runtime-versions":{
                                 "python": 3.8
                             }
                         },
-                        "build": { 
+                        "build": {
                             "commands": [
                                 "aws s3 cp s3://$S3_ARTIFACTS_BUCKET/$S3_ARTIFACTS_OBJECT $S3_ARTIFACTS_OBJECT",
                                 "python $S3_ARTIFACTS_OBJECT"
@@ -51,7 +51,7 @@ class EventBridgeCodeBuildSNSStack(Stack):
                         }
                     }
                 }))
-        # grant read access of the artifacts bucket to the codebuild role      
+        # grant read access of the artifacts bucket to the codebuild role
         artifacts_bucket.grant_read(build_project.role)
 
         # create eventbridge rule to trigger codebuild project
@@ -74,7 +74,7 @@ class EventBridgeCodeBuildSNSStack(Stack):
             )
             )
         codebuild_completes_rule.add_target(targets.SnsTopic(sns_topic))
-    
+
         cdk.CfnOutput(self, "artifacts-bucket-output", value=artifacts_bucket.bucket_name)
         cdk.CfnOutput(self, "script-complete-topic-output", value=sns_topic.topic_arn)
 

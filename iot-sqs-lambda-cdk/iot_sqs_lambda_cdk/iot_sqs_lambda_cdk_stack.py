@@ -1,4 +1,4 @@
-# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. 
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 
 from constructs import Construct
@@ -34,18 +34,18 @@ class IotSqsLambdaCdkStack(Stack):
             ]
         )
 
-        # Lambda function 
+        # Lambda function
         iot_sqs_lambda = _lambda.Function(
-            self, 
+            self,
             id='IotSqsLambdaCdk',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src'),
             handler='lambda_function.handler',
         )
 
-        # Lambda event source 
+        # Lambda event source
         iot_sqs_lambda.add_event_source(LambdaEventSources.SqsEventSource(queue,
-            batch_size=10, 
+            batch_size=10,
             max_batching_window=Duration.minutes(5),
             report_batch_item_failures=True
-        ))  
+        ))

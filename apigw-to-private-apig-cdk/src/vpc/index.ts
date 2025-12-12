@@ -41,7 +41,7 @@ export class VpcStack extends cdk.Stack {
         ),
       );
     }
-    
+
     for (const subnet of this.vpc.privateSubnets) {
       cdk.Aspects.of(subnet).add(
         new cdk.Tag(

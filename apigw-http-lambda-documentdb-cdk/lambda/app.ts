@@ -32,7 +32,7 @@ export const handler: Handler = async (event, context) => {
   );
 
   try {
-    
+
     await client.connect();
 
     const db = client.db('mydb');
@@ -86,7 +86,7 @@ async function handlePutRequest(event: any, collection: Collection) {
   const filter = { _id: new ObjectId(updatedPayload._id) };
 
   delete updatedPayload._id; //the _id can not be updated
-  
+
   const result = await collection.updateOne(filter, { $set: updatedPayload });
   console.log('Updated data:', result);
 

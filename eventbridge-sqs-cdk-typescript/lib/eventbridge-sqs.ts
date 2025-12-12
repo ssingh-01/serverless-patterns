@@ -32,7 +32,7 @@ export class EventBridgeSqsConstruct extends Construct {
 
     // Create EventBus
     this.customEventBus = props.eventBus ?? (new events.EventBus(this, 'eventbridgeSqs-eventbus', {eventBusName: 'eventbridgeSqs-eventbus'}));
-    
+
     // Create rule
     const rule = new events.Rule(this, 'eventbridgeSqs-eventRule', {
       ruleName: 'eventbridgeSqs-eventRule',
@@ -58,4 +58,3 @@ export class EventBridgeSqsConstruct extends Construct {
   }
 }
 
-  

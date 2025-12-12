@@ -12,15 +12,15 @@ sfnArn = os.environ['SFN_ARN']
 
 def lambda_handler(event, context):
     # TODO implement
-    
+
     logger.info(f"Received Choice: {event['Choice']}")
     response = client.start_execution(
         stateMachineArn=sfnArn,
         input=json.dumps(event)
     )
-    
+
     logger.info(f"Received Response: {response}")
-    
+
     return {
         'statusCode': 200,
         'body': json.dumps(response,default=str)

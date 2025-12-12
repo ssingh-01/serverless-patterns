@@ -18,7 +18,7 @@ class ApigwHttpApiSqsLambdaStack(Stack):
 
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
-        
+
         self._account_id = os.environ["CDK_DEFAULT_ACCOUNT"]
         self._region = os.environ["CDK_DEFAULT_REGION"]
 
@@ -55,11 +55,11 @@ class ApigwHttpApiSqsLambdaStack(Stack):
         self._stage = self._create_stage()
 
         # Outputs
-        CfnOutput(self, "API Endpoint", 
-            description="API Endpoint", 
+        CfnOutput(self, "API Endpoint",
+            description="API Endpoint",
             value=self._http_api.attr_api_endpoint
         )
-    
+
     def _create_apigw_to_sqs_role(self):
         _role = _iam.Role(
             self, 'ApiGwV2ToSqsRole',
@@ -133,4 +133,3 @@ class ApigwHttpApiSqsLambdaStack(Stack):
             route_key='POST /send',
             target='/'.join(['integrations',_integ.ref]),
         )
-

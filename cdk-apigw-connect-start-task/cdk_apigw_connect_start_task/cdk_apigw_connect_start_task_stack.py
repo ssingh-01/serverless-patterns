@@ -13,7 +13,7 @@ class CdkApigwConnectStartTaskStack(cdk.Stack):
 
             # Create Mapping template for APIGW integration request
             template_mapping = '''$input.json("$")'''
-        
+
             # Create an inline Policy document that grants permission to access Amazon Connect
             apigw_connect_policy1 = iam.Policy(self, "apigw-policy-for-connect",
                 statements=[iam.PolicyStatement(
@@ -21,22 +21,22 @@ class CdkApigwConnectStartTaskStack(cdk.Stack):
                     resources=["arn:aws:connect:"+self.region+":"+self.account+":instance/*/*/*"]
                 )]
             )
-        
+
             # Create an Execution role for API Gateway
             apigw_role = iam.Role(self, "apigw_role_for_connect",
                         assumed_by=iam.CompositePrincipal(
-                                iam.ServicePrincipal("apigateway.amazonaws.com"), 
+                                iam.ServicePrincipal("apigateway.amazonaws.com"),
                                 iam.ServicePrincipal("connect.amazonaws.com")
-                        ),       
+                        ),
                         description="This is the role for apigateway to access Amazon Connect from APIGW."
             )
-        
+
 
             # Attach inline policy to the Execution role
             apigw_role.attach_inline_policy(apigw_connect_policy1)
 
             # Create API Gateway integration Options
-            integration_options = apigw.IntegrationOptions( 
+            integration_options = apigw.IntegrationOptions(
                         credentials_role = apigw_role,
                         request_parameters={
                             'integration.request.header.Content-Type' : "'application/x-amz-json-1.1'",
@@ -46,14 +46,14 @@ class CdkApigwConnectStartTaskStack(cdk.Stack):
                         request_templates={"application/json": template_mapping},
                         integration_responses=[apigw.IntegrationResponse(status_code="200")],
             )
-            
+
             #Create rest api
             api_gateway = apigw.RestApi(self, "APIGatewayForConnect",
                                             rest_api_name="apigateway-for-connect",
                                             description="API gateway for integration with Amazon Connect - Start Contact task.",
                                                 endpoint_types =[apigw.EndpointType.REGIONAL]
                                             )
-            
+
         # Create a resource for the API Gateway
             api_gateway_resource = api_gateway.root.add_resource("start-task-contact").add_method("POST",
                                     apigw.AwsIntegration(

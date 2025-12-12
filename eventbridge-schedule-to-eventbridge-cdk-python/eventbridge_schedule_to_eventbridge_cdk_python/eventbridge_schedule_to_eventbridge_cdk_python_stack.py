@@ -47,9 +47,9 @@ class EventbridgeScheduleToEventbridgeCdkPythonStack(Stack):
         )
 
         scheduler_role.add_to_policy(scheduler_events_policy)
-        
+
         # Create a group for the schedule (maybe you want to add more scheudles to this group the future?)
-        schedule_group = scheduler.CfnScheduleGroup(self, "my-schedule-group", 
+        schedule_group = scheduler.CfnScheduleGroup(self, "my-schedule-group",
             name="my-schedule-group",
         );
 
@@ -73,7 +73,7 @@ class EventbridgeScheduleToEventbridgeCdkPythonStack(Stack):
                         },
                         "data" : {
                             "firstName": "Pubudu",
-                            "lastName": "Jayawardana"            
+                            "lastName": "Jayawardana"
                         }
                     })
                 )

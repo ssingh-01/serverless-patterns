@@ -10,39 +10,39 @@ import { LambdaFunction } from 'aws-cdk-lib/aws-events-targets';
 export class ServerlessControlStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    
+
     const callPlannerLambda = new PythonFunction(this, `CallPlannerLambda`, {
-			entry: `lambda/CallPlannerLambda`, 
-			index: 'handler.py',
-			handler: 'handler', 
-			functionName: 'CallPlanner',
-			runtime: Runtime.PYTHON_3_9,
-			memorySize: 128,
-			timeout: Duration.seconds(5)
-		});
+      entry: `lambda/CallPlannerLambda`,
+      index: 'handler.py',
+      handler: 'handler',
+      functionName: 'CallPlanner',
+      runtime: Runtime.PYTHON_3_9,
+      memorySize: 128,
+      timeout: Duration.seconds(5)
+    });
 
-		callPlannerLambda.addToRolePolicy(new PolicyStatement({
-			effect: Effect.ALLOW,
-			actions: ["events:PutEvents", "cloudwatch:DescribeAlarms"],
-			resources: ["*"]
-		}));
+    callPlannerLambda.addToRolePolicy(new PolicyStatement({
+      effect: Effect.ALLOW,
+      actions: ["events:PutEvents", "cloudwatch:DescribeAlarms"],
+      resources: ["*"]
+    }));
 
-		const thirdPartyProcessorLambda = new PythonFunction(this, `ThirdPartyProcessorLambda`, {
-			entry: `lambda/ThirdPartyProcessorLambda`, 
-			index: 'handler.py', 
-			handler: 'handler', 
-			functionName: 'ThirdPartyProcessor',
-			runtime: Runtime.PYTHON_3_9,
-			memorySize: 128,
+    const thirdPartyProcessorLambda = new PythonFunction(this, `ThirdPartyProcessorLambda`, {
+      entry: `lambda/ThirdPartyProcessorLambda`,
+      index: 'handler.py',
+      handler: 'handler',
+      functionName: 'ThirdPartyProcessor',
+      runtime: Runtime.PYTHON_3_9,
+      memorySize: 128,
       timeout: Duration.seconds(30)
-		});
+    });
 
-		thirdPartyProcessorLambda.addToRolePolicy(new PolicyStatement({
+    thirdPartyProcessorLambda.addToRolePolicy(new PolicyStatement({
       "effect": Effect.ALLOW,
-			"actions": ["cloudwatch:PutMetricData"], 
-			"resources": ["*"]
-		}));
-		
+      "actions": ["cloudwatch:PutMetricData"],
+      "resources": ["*"]
+    }));
+
     new Rule(this, `ThirdPartyProcessorRule`, {
       targets: [new LambdaFunction(thirdPartyProcessorLambda)],
       eventPattern: {
@@ -103,7 +103,7 @@ export class ServerlessControlStack extends Stack {
       evaluationPeriods: 1,
       datapointsToAlarm: 1
     });
-    
+
     new CompositeAlarm(this, 'ThirdPartyCallStatus', {
       compositeAlarmName: "ThirdPartyCallStatus",
       alarmRule: AlarmRule.anyOf(

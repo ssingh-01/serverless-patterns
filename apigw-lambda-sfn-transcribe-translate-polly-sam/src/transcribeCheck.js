@@ -17,7 +17,7 @@ module.exports.handler = async (event, context) => {
     if ( jobStatus == 'COMPLETED' || jobStatus == 'FAILED') {
         let s3Loc = jobData.TranscriptionJob.Transcript.TranscriptFileUri;
         console.log(s3Loc)
-        return { 
+        return {
             continue: false,
             s3Loc, jobName, outputBucket, inputLanguageCode, outputLanguageCode
         }

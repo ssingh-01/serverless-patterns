@@ -10,7 +10,7 @@ table_name = 'MyDynamoDBTable'
 def lambda_handler(event, context):
     try:
         print("Received EventBridge event:", json.dumps(event))
-        
+
         # Extract necessary fields
         payload = json.dumps(event)
         detail = event.get('detail', {})
@@ -19,7 +19,7 @@ def lambda_handler(event, context):
         status = detail.get('status')
         inspectorScore_float = detail.get('inspectorScore')
         inspectorScore = Decimal(str(inspectorScore_float))
-        
+
         # Write data to DynamoDB
         table = dynamodb.Table(table_name)
         response = table.put_item(
@@ -31,9 +31,9 @@ def lambda_handler(event, context):
                 'Payload': payload
             }
         )
-        
+
         print("DynamoDB Response:", response)
-        
+
         return {
             'statusCode': 200,
             'body': json.dumps('Data successfully written to DynamoDB')

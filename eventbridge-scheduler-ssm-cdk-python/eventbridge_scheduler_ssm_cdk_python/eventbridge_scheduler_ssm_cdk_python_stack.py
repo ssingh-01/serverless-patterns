@@ -21,11 +21,11 @@ class EventbridgeSchedulerSsmCdkPythonStack(Stack):
                 values=['*']
             )],
             wait_for_success_timeout_seconds=120)
-        
+
         # create a role and a policy to allow running associations
         schedulerRole = iam.Role(self, 'scheduler-role',
             assumed_by=iam.ServicePrincipal('scheduler.amazonaws.com'))
-        
+
         schedulerRole.add_to_policy(iam.PolicyStatement(
             resources=['*'],
             actions=['ssm:StartAssociationsOnce']
@@ -43,6 +43,3 @@ class EventbridgeSchedulerSsmCdkPythonStack(Stack):
                     input=json.dumps({"AssociationIds": [cfnAssociation.attr_association_id]})
             )
         )
-
-
-        

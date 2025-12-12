@@ -12,7 +12,7 @@ polly_client = boto3.client("polly")
 output_bucket = os.environ['DESTINATION_BUCKET']
 
 def lambda_handler(event, context):
-    
+
     # Get the s3 bucket name
     bucket_name = event["Records"][0]["s3"]["bucket"]["name"]
     # Get the file name
@@ -24,8 +24,8 @@ def lambda_handler(event, context):
 
     # Call the Polly API to convert the text to speech
     response = polly_client.synthesize_speech(
-        Text=file_content, 
-        OutputFormat="mp3", 
+        Text=file_content,
+        OutputFormat="mp3",
         VoiceId="Joanna"
         )
     print(response)

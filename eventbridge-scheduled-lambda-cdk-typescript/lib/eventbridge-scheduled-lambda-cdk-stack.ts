@@ -17,7 +17,7 @@ export class EventbridgeScheduledLambdaCdkStack extends Stack {
       console.log('example: cdk deploy --context interval_in_minutes=5')
       process.exit(1)
     }
-    
+
     console.log("interval_in_minutes")
     console.log(interval_in_minutes)
 

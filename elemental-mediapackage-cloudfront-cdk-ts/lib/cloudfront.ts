@@ -11,9 +11,9 @@
  *  and limitations under the License.
  */
 
- import { 
-  Aws, 
-  aws_mediapackage as mediapackage, 
+ import {
+  Aws,
+  aws_mediapackage as mediapackage,
   aws_cloudfront as cloudfront,
   aws_cloudfront_origins as origins,
   Fn} from "aws-cdk-lib";
@@ -21,7 +21,7 @@ import { Construct } from "constructs";
 import { Secrets } from "./secrets";
 
 export class CloudFront extends Construct {
-  //👇 Defining public variables to export on CloudFormation 
+  //👇 Defining public variables to export on CloudFormation
   public readonly channel: mediapackage.CfnChannel;
   public readonly hlsPlayback: string;
   public readonly dashPlayback: string;
@@ -32,9 +32,9 @@ export class CloudFront extends Construct {
   //Defining private Variable
   private readonly CDNHEADER="MediaPackageCDNIdentifier"
 
-  constructor(scope: Construct, 
-    id: string, 
-    hlsEndpoint: string, 
+  constructor(scope: Construct,
+    id: string,
+    hlsEndpoint: string,
     dashEndpoint: string,
     props: Secrets){
     super(scope, id);

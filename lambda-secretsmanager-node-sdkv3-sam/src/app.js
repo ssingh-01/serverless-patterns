@@ -11,5 +11,5 @@ const secret = await client.send(command);
 
 export async function handler() {
     console.log('Using secret in handler')
-    return secret.SecretString;    
+    return secret.SecretString;
 };

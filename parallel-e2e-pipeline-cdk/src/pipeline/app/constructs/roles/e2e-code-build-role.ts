@@ -1,7 +1,7 @@
 import { Construct } from 'constructs';
-import { 
+import {
   Role,
-  ServicePrincipal, 
+  ServicePrincipal,
   ManagedPolicy
 } from "aws-cdk-lib/aws-iam";
 

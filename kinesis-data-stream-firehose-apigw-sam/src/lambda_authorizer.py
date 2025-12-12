@@ -30,7 +30,7 @@ def lambda_handler(event, context):
 def build_response(allowRequest, methodArn):
 
     output = {
-        "principalId": "yyyyyyyy", 
+        "principalId": "yyyyyyyy",
         "policyDocument": {
             "Version": "2012-10-17",
             "Statement": [

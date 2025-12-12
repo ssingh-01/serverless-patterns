@@ -13,7 +13,7 @@ def lambda_handler(event, context):
         dynamodb_table_name = 'table-name'
 
         # Create an item to put into DynamoDB
-    
+
         item = {
             'id': {
                 'S': payload['id']

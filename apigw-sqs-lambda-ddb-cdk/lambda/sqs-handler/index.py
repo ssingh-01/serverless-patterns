@@ -16,7 +16,7 @@ table = boto3.resource("dynamodb").Table(tableName)
 @tracer.capture_lambda_handler
 def lambda_handler(event: dict, context: LambdaContext) -> dict:
     # Getting environment variable
-    
+
 
     # process records from sqs event
     for record in event["Records"]:

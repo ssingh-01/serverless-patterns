@@ -8,5 +8,5 @@ def handler(event, context):
     logger.info("request: " + json.dumps(event))
 
     logger.info("AWS Glue Job timeout successfully caught")
-    
+
     return

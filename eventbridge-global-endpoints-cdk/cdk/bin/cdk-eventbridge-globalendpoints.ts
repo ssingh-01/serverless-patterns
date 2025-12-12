@@ -15,57 +15,57 @@ const app = new cdk.App();
 
 // PRIMARY STACK ------
 const eventBusStackMainRegion = new EventBusStack(
-	app,
-	'EventBusStackMainRegion',
-	{
-		eventBusName: eventBusName,
-		env: {
-			region: mainRegion,
-		},
-	}
+  app,
+  'EventBusStackMainRegion',
+  {
+    eventBusName: eventBusName,
+    env: {
+      region: mainRegion,
+    },
+  }
 );
 
 // SECONDARY STACK ------
 const eventBusStackSecondaryRegion = new EventBusStack(
-	app,
-	'EventBusStackSecondaryRegion',
-	{
-		eventBusName: eventBusName,
-		env: {
-			region: secondaryRegion,
-		},
-	}
+  app,
+  'EventBusStackSecondaryRegion',
+  {
+    eventBusName: eventBusName,
+    env: {
+      region: secondaryRegion,
+    },
+  }
 );
 
 // HEALTHCHECKS AND OTHER GLOBAL CONFIGURATIONS -----
 const boilerPlateStack = new BoilerPlateStack(app, 'BoilerPlateStack', {
-	env: {
-		region: mainRegion,
-	},
-	eventBusName: eventBusName,
+  env: {
+    region: mainRegion,
+  },
+  eventBusName: eventBusName,
 });
 
 // GLOBAL ENDPOINT -----
 const globalEndpointStack = new GlobalEndpointStack(
-	app,
-	'GlobalEndpointStack',
-	{
-		env: {
-			region: mainRegion,
-		},
-		replicatedRegion: secondaryRegion,
-		eventBusArn1: eventBusStackMainRegion.eventBusArn,
-		eventBusArn2: eventBusStackSecondaryRegion.eventBusArn,
-		healthCheckArn: boilerPlateStack.healthCheckArn,
-		replicatedRoleArn: boilerPlateStack.replicationRoleArn,
-	}
+  app,
+  'GlobalEndpointStack',
+  {
+    env: {
+      region: mainRegion,
+    },
+    replicatedRegion: secondaryRegion,
+    eventBusArn1: eventBusStackMainRegion.eventBusArn,
+    eventBusArn2: eventBusStackSecondaryRegion.eventBusArn,
+    healthCheckArn: boilerPlateStack.healthCheckArn,
+    replicatedRoleArn: boilerPlateStack.replicationRoleArn,
+  }
 );
 
 // TESTING STACK
 new PutEventsStack(app, 'PutEventsStack', {
-	env: {
-		region: mainRegion,
-	},
-	eventBusName: eventBusName,
-	endpointId: globalEndpointStack.endpointId,
+  env: {
+    region: mainRegion,
+  },
+  eventBusName: eventBusName,
+  endpointId: globalEndpointStack.endpointId,
 });

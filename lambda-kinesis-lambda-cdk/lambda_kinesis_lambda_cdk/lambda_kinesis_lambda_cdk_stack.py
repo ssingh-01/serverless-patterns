@@ -16,9 +16,9 @@ class LambdaKinesisLambdaCdkStack(Stack):
         # Kinesis Data Stream
         stream = kinesis.Stream(self, "LambdaKinesisLambdaCdkStream")
 
-        # Producer Lambda function 
+        # Producer Lambda function
         producer_lambda = _lambda.Function(
-            self, 
+            self,
             id='ProducerLambdaCdk',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src/producer'),
@@ -27,13 +27,13 @@ class LambdaKinesisLambdaCdkStack(Stack):
                 "KINESIS_STREAM": stream.stream_name
             }
         )
-        
+
         # Add permission for producer lambda to stream
         stream.grant_write(producer_lambda)
-        
-        # Consumer Lambda function 
+
+        # Consumer Lambda function
         consumer_lambda = _lambda.Function(
-            self, 
+            self,
             id='ConsumerLambdaCdk',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src/consumer'),
@@ -42,6 +42,6 @@ class LambdaKinesisLambdaCdkStack(Stack):
 
         # Lambda Kinesis event source
         consumer_lambda.add_event_source(LambdaEventSources.KinesisEventSource(stream,
-            batch_size=100, 
+            batch_size=100,
             starting_position=_lambda.StartingPosition.TRIM_HORIZON
-        ))        
+        ))

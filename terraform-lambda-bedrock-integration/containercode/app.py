@@ -25,17 +25,17 @@ def handler(event, context):
 
     if 'prompt_data' in event:
       prompt_data_text = event['prompt_data']
-    else:  
+    else:
       prompt_data_text = "Tell me Something about AWS"
 
     #Formatting the prompt before it is passed to the model
     body = json.dumps({"prompt": "Human:"+prompt_data_text+"\nAssistant:", "max_tokens_to_sample":600})
-    
+
     #Define the model info
     modelId=bedrock_foundation_model
     accept = 'application/json'
     contentType = 'application/json'
-    
+
     #Use boto3 to invoke the model with the prompt and print the response
     response = boto3_invoke_bedrock.invoke_model(body=body, modelId=modelId, accept=accept, contentType=contentType)
     response_body = json.loads(response.get('body').read())

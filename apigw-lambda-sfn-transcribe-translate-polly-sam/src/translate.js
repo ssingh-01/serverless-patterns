@@ -115,5 +115,5 @@ module.exports.handler = async (event, context) => {
     const translatedText = translatedResponse.TranslatedText
     console.log(translatedText)
     return { translatedText, outputBucket, outputLanguageCode }
-    
+
 }

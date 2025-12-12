@@ -23,6 +23,6 @@ exports.handler = awslambda.streamifyResponse(async (event, responseStream, cont
     };
     console.log ("Streaming PDF file to client via function URL");
     responseStream = awslambda.HttpResponseStream.from(responseStream, metadata);
-  
+
     await pipeline(requestStream, responseStream);
   });

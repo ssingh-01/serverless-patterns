@@ -5,7 +5,7 @@ from enum import Enum
 def getTransformationByName(name):
     if name == 'transform_testtable':
         return TransformationType['transform_testtable'].value
-    
+
     #if another transformation needs to be added, add an additional entry for it here, liek the sample below
     elif name == 'ADDITIONAL_SAMPLE_TRANSFORM':
         return TransformationType['ADDITIONAL_SAMPLE_TRANSFORM'].value

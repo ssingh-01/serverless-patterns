@@ -19,7 +19,7 @@ export class IotKfhS3Stack extends Stack {
     const stack = Stack.of(this)
     const iotArnPrefix = `arn:aws:iot:${stack.region}:${stack.account}`
 
-    // Create the S3 Bucket to be used as a Firehose destination 
+    // Create the S3 Bucket to be used as a Firehose destination
     // in a nested stack. If you have a pre-existing bucket, you
     // can modify the nested stack to lookup and return the bucket.
     this.s3buckets = new S3Buckets(this, 's3-bucket')
@@ -38,7 +38,7 @@ export class IotKfhS3Stack extends Stack {
         logGroup: logGroup,
         logStreamName: 'iot-kfh-s3-logstream',
         removalPolicy: RemovalPolicy.DESTROY,
-    }) 
+    })
 
     // IAM Role for Kinesis Firehose
     const kfhDeliveryStreamRole = new Role(this,'KFHRawDeliveryStreamRole', {
@@ -68,7 +68,7 @@ export class IotKfhS3Stack extends Stack {
 
     // Create a Kinesis Firehose data stream with dynamic partitioning
     // The messages should have the following fields - `deviceId` that
-    // uniquely defined the IoT device sending data. For example this 
+    // uniquely defined the IoT device sending data. For example this
     // could be the MAC Address of the device.
     // Metadata extracted is from the field `timestamp` to give the following
     // folder structure"

@@ -8,7 +8,7 @@ import calendar
 import random
 import time
 import os
-  
+
 stream_name = os.environ['KINESIS_STREAM']
 kinesis_client = boto3.client('kinesis', region_name=os.environ['AWS_REGION'])
 

@@ -13,7 +13,7 @@ import {
 export class FirehoseLambdaStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
- 
+
     const lambda_role = new iam.Role(this, 'firehose-lambda-role', {
       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com')
     });
@@ -37,7 +37,7 @@ export class FirehoseLambdaStack extends cdk.Stack {
           effect: iam.Effect.ALLOW
         })
     );
-    
+
     const lambdaFn = new lambda.NodejsFunction(this, 'firehose-lambda-function', {
       entry: 'lambda/index.ts',
       handler: 'handler',
@@ -46,7 +46,7 @@ export class FirehoseLambdaStack extends cdk.Stack {
       role: lambda_role,
       timeout: cdk.Duration.seconds(60)
       });
-    
+
 
     const bucket = new s3.Bucket(this, 'firehost-destination-bucket', {
       encryption: s3.BucketEncryption.S3_MANAGED,
@@ -90,7 +90,7 @@ export class FirehoseLambdaStack extends cdk.Stack {
       })
     );
 
-    firehose_role.addToPolicy( 
+    firehose_role.addToPolicy(
       new iam.PolicyStatement({
         resources: [
           `${fhLogGroup.logGroupArn}:log-stream:${fhLogStreamS3.logStreamName}`,
@@ -100,7 +100,7 @@ export class FirehoseLambdaStack extends cdk.Stack {
         effect: iam.Effect.ALLOW
       })
     );
-       
+
     const firehose_delivery_stream = new firehose.CfnDeliveryStream(this, 'firehose-stream', {
       deliveryStreamType: 'DirectPut',
       extendedS3DestinationConfiguration: {

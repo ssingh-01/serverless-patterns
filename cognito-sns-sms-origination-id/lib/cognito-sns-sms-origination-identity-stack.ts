@@ -13,7 +13,7 @@ export class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // Kms key for Cognito custom sms sender 
+    // Kms key for Cognito custom sms sender
       const cognito_custom_sms_sender_kmskey = new kms.Key(this, 'cognito-customsmssender-kmskey',{
         removalPolicy: RemovalPolicy.DESTROY,
         pendingWindow: Duration.days(7),
@@ -62,7 +62,7 @@ export class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
           roleName:'cognito-custom-sms-sender-lambda-role',
           managedPolicies:[iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')]
         });
-  
+
       //Creating an AWS Lambda Role Policy
         const lambda_policy = new iam.Policy(this,'cognito-customsmssender-lambda-policy',{
           document: iam.PolicyDocument.fromJson(cognito_custom_sms_sender_lambda_permissions)
@@ -77,7 +77,7 @@ export class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
           compatibleArchitectures: [lambda.Architecture.X86_64, lambda.Architecture.ARM_64],
           removalPolicy: RemovalPolicy.DESTROY,
         });
-      
+
       //Creating CustomSMSSender Lambda function
         const cognito_custom_sms_sender_lambda_function = new lambda.Function(this, 'cognito-customsmssender-lambda-function', {
           runtime: lambda.Runtime.NODEJS_18_X ,
@@ -90,7 +90,7 @@ export class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
           environment: {
             'KEY_ALIAS': 'customsmssenderKey',
             'KEY_ARN': cognito_custom_sms_sender_kmskey.keyArn
-          }                
+          }
         });
 
       // Creating cognito user pool
@@ -139,14 +139,14 @@ export class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
       //Enable CustomSMSSender Lambda trigger
       cognito_custom_sms_sender_userpool.addTrigger(UserPoolOperation.CUSTOM_SMS_SENDER, cognito_custom_sms_sender_lambda_function);
 
-      //Creating Cognito pool app client 
+      //Creating Cognito pool app client
       const cognito_custom_sms_sender_client_app = cognito_custom_sms_sender_userpool.addClient("cognito-custom-sms-sender-app-client", {
         userPoolClientName: "cognito-custom-sms-sender-client-app-id"
       });
-  
+
       new CfnOutput(this, "cognito-custom-sms-sender-client-app-id", {
         value: cognito_custom_sms_sender_client_app.userPoolClientId,
       });
-     
-  }      
+
+  }
 }

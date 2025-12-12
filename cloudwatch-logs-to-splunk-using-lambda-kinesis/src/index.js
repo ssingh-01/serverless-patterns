@@ -26,10 +26,10 @@ const logger = new SplunkLogger(loggerConfig);
 
 exports.handler = (event, context, callback) => {
     console.log('Received event:', JSON.stringify(event, null, 2));
-    
+
     const records = event.Records;
     records.forEach((rec, idx) => {
-   
+
         // CloudWatch Logs data is base64 encoded so decode here
         //const payload = Buffer.from(event.awslogs.data, 'base64');
 

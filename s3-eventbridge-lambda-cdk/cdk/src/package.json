@@ -1,16 +1,19 @@
 {
-    "name": "object-tagger",
-    "version": "1.0.0",
-    "description": "",
-    "main": "lambda.js",
-    "scripts": {
-      "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "keywords": [],
-    "author": "Arun Thangaraj",
-    "license": "MIT-0",
-    "devDependencies": {
-      "aws-sdk": "^2.1046.0"
-    }
+  "name": "object-tagger",
+  "version": "1.0.0",
+  "description": "",
+  "main": "lambda.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  },
+  "keywords": [],
+  "author": "Arun Thangaraj",
+  "license": "MIT-0",
+  "devDependencies": {
+    "aws-sdk": "^2.1046.0"
   }
-  
+}

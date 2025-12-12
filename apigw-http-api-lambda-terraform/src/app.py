@@ -9,9 +9,9 @@ from datetime import datetime
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
-        
+
 def lambda_handler(event, context):
-    
+
     logging.info(json.dumps(event, indent=2))
     logging.info(f"Lambda function ARN: {context.invoked_function_arn}")
     logging.info(f"CloudWatch log stream name: {context.log_stream_name}")
@@ -27,7 +27,7 @@ def lambda_handler(event, context):
     "queryString":event["queryStringParameters"],
     "timestamp":event["requestContext"]["requestTime"]
     }
-    
+
     if event["requestContext"]["httpMethod"] == "POST":
 
         eventObject["body"] = event["body"]

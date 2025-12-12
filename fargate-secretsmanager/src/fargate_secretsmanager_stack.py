@@ -47,7 +47,7 @@ class FargateSecretsManagerStack(Stack):
             memory_limit_mib=512,
             logging=ecs.LogDrivers.aws_logs(stream_prefix="FargateDemo"),
             #Secrets are retrieved from AWS Secrets Manager at container start-up
-            secrets={ 
+            secrets={
                 "USERNAME": ecs.Secret.from_secrets_manager(secret, "username"),
                 "PASSWORD": ecs.Secret.from_secrets_manager(secret, "password")  #This syntax will reference a specific JSON field in the secret, i.e. 'password'. (Requires platform version 1.4.0 or later for Fargate tasks)
             },

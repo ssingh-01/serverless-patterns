@@ -4,17 +4,17 @@ import json
 def lambda_handler(event, context):
     # Get the email message from the event data
     message = event['Records'][0]['ses']['mail']
-    
+
     # Extract the email address from the sender
     sender = message['commonHeaders']['from'][0]
-    
+
     # Extract the subject line from the email
     subject = message['commonHeaders']['subject']
-    
-    
+
+
     # Log the email details
     print(f"Received email from {sender} with subject {subject}")
-    
+
     # Return a success message
     return {
         'statusCode': 200,

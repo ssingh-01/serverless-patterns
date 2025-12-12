@@ -30,27 +30,27 @@ def lambda_handler(event, context):
 
         # Get the translated text from the response
         response_text = translate_response['TranslatedText']
-        
+
         # Call the Polly API to convert translated text to speech
         response = polly_client.synthesize_speech(Text=response_text, OutputFormat="mp3", VoiceId="Lucia")
-        
+
         # Get the audio file from the response
         audio_file = response["AudioStream"]
-        
+
         # Create s3 filename using request timestamp
         audio_file_name = str(timestamp) + ".mp3"
         print(audio_file_name)
-        
+
         # Save the audio file to the s3 bucket that was created during stack creation
         with closing(audio_file) as stream:
             s3_client.put_object(Key=audio_file_name, Body=stream.read(),  Bucket=bucket_name)
-        
+
         # create response object
-        response_json =  { 
-            "TranslatedText": response_text, 
+        response_json =  {
+            "TranslatedText": response_text,
             "AudioFile": "s3://" + bucket_name + "/" + audio_file_name
         }
-        
+
     except Exception as errormessage:
         # Get the error messages if translation fails
         response_json = str(errormessage)

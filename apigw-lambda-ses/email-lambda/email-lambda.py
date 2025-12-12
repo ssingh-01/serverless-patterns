@@ -15,7 +15,7 @@ def lambda_handler(event, context):
         <body>
           <h2>Email from AWS SES!</h2>
           <br/>
-          <p>This was sent from a Python Lambda using boto3</p> 
+          <p>This was sent from a Python Lambda using boto3</p>
         </body>
         </html>
                     """

@@ -92,18 +92,18 @@ function signV4(options) {
 }
 
 function createCanonicalQS(input_qs){
-	let canonicalQS='';
-	let qsparsed = qs.parse(input_qs);
-	Object.keys(qsparsed).sort().forEach((param)=>{
-		canonicalQS += encodeQS(param)+'='+encodeQS(qsparsed[param])+'&'
-	});
-	canonicalQS = canonicalQS.slice(0, -1);
+  let canonicalQS='';
+  let qsparsed = qs.parse(input_qs);
+  Object.keys(qsparsed).sort().forEach((param)=>{
+    canonicalQS += encodeQS(param)+'='+encodeQS(qsparsed[param])+'&'
+  });
+  canonicalQS = canonicalQS.slice(0, -1);
 
-	return canonicalQS;
+  return canonicalQS;
 }
 
 function encodeQS(input_str){
-	return input_str.replace(/[!'()*=]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+  return input_str.replace(/[!'()*=]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
 }
 
 function encodeRfc3986(urlEncodedStr) {

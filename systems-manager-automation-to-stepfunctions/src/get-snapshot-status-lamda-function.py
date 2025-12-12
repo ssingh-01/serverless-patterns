@@ -9,7 +9,7 @@ import botocore
 def handler(event, context):
     print('Event: {}'.format(event))
     client = boto3.client('rds')
-    
+
     param_DBSnapshotIdentifier = event['SnapshotDetails']['Snapshot_Name']
     param_DBInstanceIdentifier = event['SnapshotDetails']['db_name']
     try:
@@ -17,7 +17,7 @@ def handler(event, context):
          DBSnapshotIdentifier = param_DBSnapshotIdentifier,
          DBInstanceIdentifier = param_DBInstanceIdentifier,
         )
-    
+
     except botocore.exceptions.ClientError as e:
         logger.error(e)
         raise

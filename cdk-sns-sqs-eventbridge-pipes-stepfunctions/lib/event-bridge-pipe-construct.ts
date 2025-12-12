@@ -71,7 +71,7 @@ export class EventBridgePipeConstruct extends Construct {
     };
 
     /*
-        Builds the IAM Role that combines the source and target policy 
+        Builds the IAM Role that combines the source and target policy
         with the ServicePrincipal for AWS Pipes
     */
     pipeRole = (
@@ -90,7 +90,7 @@ export class EventBridgePipeConstruct extends Construct {
 
     /*
         Input parameters.  Leveraging the Message Body from the SQS receiveMessage
-        By using filter criteria the developer can keep downstream systems from 
+        By using filter criteria the developer can keep downstream systems from
         receiving unecassary messages from upstream noise
     */
     sourceParameters = () => {
@@ -106,7 +106,7 @@ export class EventBridgePipeConstruct extends Construct {
                     "body": {
                         "eventType": ["SampleEvent"]
                     }
-                  }                            
+                  }
                 `,
                     },
                 ],

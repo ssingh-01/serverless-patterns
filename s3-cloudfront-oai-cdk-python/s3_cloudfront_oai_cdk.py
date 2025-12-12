@@ -8,7 +8,7 @@ from aws_cdk import (
 )
 
 class S3CloudFrontOAI(Construct):
-            
+
     def __init__(self, scope: Construct, id: str, **kwargs):
         super().__init__(scope, id, **kwargs)
 
@@ -21,7 +21,7 @@ class S3CloudFrontOAI(Construct):
             enforce_ssl=True,
             versioned=True
         )
-        
+
         website_bucket.add_cors_rule(
             allowed_methods=[s3.HttpMethods.GET],
             allowed_origins=["*"],
@@ -42,12 +42,10 @@ class S3CloudFrontOAI(Construct):
             default_root_object='index.html',
             default_behavior=cloudfront.BehaviorOptions(
                 origin=origins.S3Origin(website_bucket, origin_access_identity=oai),
-                origin_request_policy=cloudfront.OriginRequestPolicy.CORS_S3_ORIGIN, 
+                origin_request_policy=cloudfront.OriginRequestPolicy.CORS_S3_ORIGIN,
                 viewer_protocol_policy=cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
                 response_headers_policy=cloudfront.ResponseHeadersPolicy.CORS_ALLOW_ALL_ORIGINS,
                 cache_policy=cloudfront.CachePolicy.CACHING_OPTIMIZED,
                 allowed_methods=cloudfront.AllowedMethods.ALLOW_ALL
                 )
         )
-
-        

@@ -4,7 +4,6 @@ import json
 import os
 
 
-
 def callRekognition(bucket_name,file_name):
     rekog_client = boto3.client('rekognition')
     response = rekog_client.detect_protective_equipment(
@@ -19,8 +18,8 @@ def callRekognition(bucket_name,file_name):
         'RequiredEquipmentTypes': json.loads(os.environ['REQUIRED_PPE'])
     }
 )
-        
-         
+
+
     return response
 
 
@@ -41,4 +40,3 @@ def lambda_handler(event, context):
     response = callRekognition(bucket_name,file_name)
     if(checkViolations(response)):
         writeIoT()
-

@@ -13,7 +13,7 @@ class KinesisLambdaStack(Stack):
         super().__init__(scope, construct_id, **kwargs)
 
         kinesis_stream = kinesis.Stream(self, "stream-lambda-esm-filter", stream_name="stream-lambda-esm-filter")
-        
+
 
         consumer_func_no_filter = lambda_.Function(
             self, 'LambdaConsumerNoFilter',
@@ -23,7 +23,7 @@ class KinesisLambdaStack(Stack):
             timeout=Duration.seconds(30)
         )
         kinesis_stream.grant_read(consumer_func_no_filter)
-        
+
         # Event Filter: None; receive all records from event source
         consumer_func_no_filter.add_event_source(
             event_sources.KinesisEventSource(
@@ -101,7 +101,7 @@ class KinesisLambdaStack(Stack):
                 batch_size=1,
                 filters=[
                     lambda_.FilterCriteria.filter(
-                        {"data": 
+                        {"data":
                             {
                             "STATUS": lambda_.FilterRule.is_equal("WARN"),
                             "VALUE": lambda_.FilterRule.between(0, 80)

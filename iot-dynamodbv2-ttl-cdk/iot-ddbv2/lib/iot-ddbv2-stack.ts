@@ -9,7 +9,7 @@ import * as Config from '../config.json'
 export class IotDdbv2Stack extends Stack {
 
   dynamoDb : DynamoDB
-  
+
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
 
@@ -47,7 +47,7 @@ export class IotDdbv2Stack extends Stack {
           awsIotSqlVersion: '2016-03-23',
           sql: sqlStatement,
           actions: [
-              { 
+              {
                 republish: {
                   topic: "ttlupdate",
                   roleArn: iotDDBv2RuleRole.roleArn

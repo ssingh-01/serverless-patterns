@@ -10,7 +10,7 @@ const eventbridge = new AWS.EventBridge()
 
 exports.handler = async (event) => {
   const params = {
-    Entries: [ 
+    Entries: [
       {
         Detail: JSON.stringify({
           "message": "Hello from publisher",
@@ -19,7 +19,7 @@ exports.handler = async (event) => {
         DetailType: 'Message',
         EventBusName: 'default',
         Source: 'demo.event',
-        Time: new Date 
+        Time: new Date
       }
     ]
   }

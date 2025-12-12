@@ -26,7 +26,7 @@ export class CdkSfnS3Stack extends cdk.Stack {
    });
 
       //STATEMACHINE Creation
-      
+
       const myStateMachine= new sfn.StateMachine(this, "MyS3StateMachine", {
         definition:invokeS3PutObject,
         timeout: cdk.Duration.minutes(5)

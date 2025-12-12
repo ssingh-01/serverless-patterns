@@ -5,7 +5,7 @@ import random
 import boto3
 
 # Change the stream name per your testing requirements
-STREAM_NAME = "kinesis_stream_lambda_esm" 
+STREAM_NAME = "kinesis_stream_lambda_esm"
 
 def get_data():
     return {

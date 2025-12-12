@@ -8,7 +8,11 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
   },
   "devDependencies": {
     "@types/jest": "^27.5.2",
@@ -24,7 +28,7 @@
     "@aws-cdk/aws-apigatewayv2-authorizers": "^1.175.0",
     "aws-cdk-lib": "2.80.0",
     "constructs": "^10.1.116",
-    "jsonwebtoken":">=9.0.0",
+    "jsonwebtoken": ">=9.0.0",
     "jwk-to-pem": "^2.0.5"
   }
 }

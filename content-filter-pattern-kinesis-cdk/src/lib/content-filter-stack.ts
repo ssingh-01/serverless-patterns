@@ -23,7 +23,7 @@ export class ContentFilterStack extends cdk.Stack {
     sourceStream.grantRead(pipeRole);
     targetStream.grantWrite(pipeRole);
 
-    // create an Amazon EventBridge Pipe which connects sourceStream to targetStream and 
+    // create an Amazon EventBridge Pipe which connects sourceStream to targetStream and
     //  - filters to only forward events with event_type = ORDER
     //  - transforms the event to only include event_type, currency, and sum
     const filterPipe = new pipes.CfnPipe(this, 'FilterPipe', {

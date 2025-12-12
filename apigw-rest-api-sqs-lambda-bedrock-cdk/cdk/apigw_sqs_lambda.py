@@ -20,7 +20,7 @@ class ApigwSqsLambdaStack(Stack):
         SQS_ESM_CONCURRENCY = params["SQS_ESM_CONCURRENCY"]
         LAMBDA_TIMEOUT = duration.seconds(120)
 
-        ##############################Create SQS queue ################################ 
+        ##############################Create SQS queue ################################
         dead_letter_queue = sqs.Queue(
             self,
             'genai-simple-request-dlq',
@@ -52,8 +52,8 @@ class ApigwSqsLambdaStack(Stack):
                                                actions=["sqs:SendMessage"],
                                                resources=[sqs_queue.queue_arn])
                                        ])
-        
-        ##############################Create API Gateway ################################ 
+
+        ##############################Create API Gateway ################################
 
         # Create an IAM  apigateway execution role.
 
@@ -148,7 +148,7 @@ class ApigwSqsLambdaStack(Stack):
             ],
             authorization_type=apigateway.AuthorizationType.NONE,
         )
-        ##############################Create Lambda function and Role ################################ 
+        ##############################Create Lambda function and Role ################################
 
         SqsHandlerLambdaExecutionRole = iam.Role(
             self,
@@ -199,7 +199,7 @@ class ApigwSqsLambdaStack(Stack):
         fnSqsHandler = lambdafun.Function(
             self,
             "SqsHandlerFunction",
-            
+
             runtime=lambdafun.Runtime.PYTHON_3_9,
             handler="lambda_function.lambda_handler",
             code=lambdafun.Code.from_asset("../src/invoke-model"
