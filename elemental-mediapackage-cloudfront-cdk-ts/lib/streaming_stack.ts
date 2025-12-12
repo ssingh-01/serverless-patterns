@@ -57,12 +57,12 @@ export class StreamingStack extends Stack {
    //3. Create CloudFront distribution
    const cloudfront = new CloudFront(
     this,
-    "MyCloudFrontDistribution", 
-    mediaPackageChannel.hlsEndpoint, 
+    "MyCloudFrontDistribution",
+    mediaPackageChannel.hlsEndpoint,
     mediaPackageChannel.dashEndpoint,
     secrets
   );
-  
+
 
   //👇 Generating Cfn output
   new CfnOutput(this, "MediaPackageChannelName", {

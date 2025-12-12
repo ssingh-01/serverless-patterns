@@ -7,7 +7,6 @@ from PIL import Image
 import os
 
 
-
 def create_payload_im(prompt,cfg = 10, height= 1024, width = 1024, steps = 50, style_preset = "photographic"):
     seed = random.randint(0,100000)
     payload = {
@@ -24,7 +23,6 @@ def create_payload_im(prompt,cfg = 10, height= 1024, width = 1024, steps = 50, s
     payload = json.dumps(payload)
     return payload
 
-    
 
 def invoke_endpoint_br(payload):
     model_id = "stability.stable-diffusion-xl-v1"
@@ -33,7 +31,7 @@ def invoke_endpoint_br(payload):
   modelId = model_id,
         # contentType = "application/json",
         # accept = "application/json",
-        body = payload    
+        body = payload
         )
     response_body = json.loads(response.get("body").read())
     return response_body
@@ -59,7 +57,7 @@ def handler(event, context):
     body = json.loads(event.get('body', '{}'))
     #setting defult prompt if none provided
     prompt = body.get('prompt', 'Oil pipeline with rust')
-    
+
     # create payload for Bedrock SDXL
     payload = create_payload_im(prompt)
 
@@ -80,4 +78,3 @@ if __name__ == '__main__':
     payload = create_payload_im('Oil pipeline with slight rust')
     response = invoke_endpoint_br(payload)
     file_name = save_base64_as_png(response["artifacts"][0]["base64"])
-

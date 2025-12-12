@@ -7,7 +7,7 @@ tracer = Tracer()
 
 @tracer.capture_method
 def hello(rid):
-    
+
     tracer.put_annotation(key="t_id", value=rid)
     tracer.put_metadata(key="func_response", value=f"Hello Lambda!! with ID: {rid}")
     print(f"Hello Lambda!! with ID: {rid}")

@@ -26,10 +26,10 @@ class IotKinesisLambdaCdkStack(Stack):
                 )
             ]
         )
-        
-        # Lambda function 
+
+        # Lambda function
         iot_kinesis_lambda = _lambda.Function(
-            self, 
+            self,
             id='IotKinesisLambdaCdk',
             runtime=_lambda.Runtime.PYTHON_3_9,
             code=_lambda.Code.from_asset('src'),
@@ -38,6 +38,6 @@ class IotKinesisLambdaCdkStack(Stack):
 
         # Lambda Kinesis event source
         iot_kinesis_lambda.add_event_source(LambdaEventSources.KinesisEventSource(stream,
-            batch_size=100, 
+            batch_size=100,
             starting_position=_lambda.StartingPosition.TRIM_HORIZON
-        ))        
+        ))

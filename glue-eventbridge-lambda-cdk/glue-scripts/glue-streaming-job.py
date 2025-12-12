@@ -33,7 +33,7 @@ def processBatch(data_frame, batchId):
         collects = data_frame.collect()
         for row in collects:
             print(row)
-        
+
 def main():
     dataframe = spark \
         .readStream \

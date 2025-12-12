@@ -5,7 +5,7 @@ import random
 import boto3
 
 # Change the stream name per your testing requirements
-STREAM_NAME = "demo_stream" 
+STREAM_NAME = "demo_stream"
 
 def get_data():
     return {

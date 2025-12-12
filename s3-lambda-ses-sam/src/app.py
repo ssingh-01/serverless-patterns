@@ -7,7 +7,7 @@ ses = boto3.client('ses')
 
 def lambda_handler(event, context):
 
-  bucket = os.environ['S3_BUCKET'] 
+  bucket = os.environ['S3_BUCKET']
   key = event['Records'][0]['s3']['object']['key']
   sender_email = os.environ['SENDER_EMAIL']
   recipient_email = os.environ['RECIPIENT_EMAIL']

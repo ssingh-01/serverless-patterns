@@ -14,12 +14,12 @@ from aws_cdk.aws_iam import(
 from constructs import Construct
 
 class ApigwRestEventBridgeStack(Stack):
-    
+
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
 
         super().__init__(scope, construct_id, **kwargs)
 
-        ##############################Create EventBridge Bus ################################ 
+        ##############################Create EventBridge Bus ################################
 
         ### The event bus ###
         event_bus = events.EventBus(
@@ -28,9 +28,9 @@ class ApigwRestEventBridgeStack(Stack):
             event_bus_name="apigw-event-bus"
 
         )
-        
 
-        ##############################Create IAM Policies & Roles ################################ 
+
+        ##############################Create IAM Policies & Roles ################################
 
         ### IAM Role which is assumed by the API Gateway ###
         api_gw_service_role = Role(
@@ -48,7 +48,7 @@ class ApigwRestEventBridgeStack(Stack):
             )
         )
 
-        ##############################Create REST API Gateway ################################ 
+        ##############################Create REST API Gateway ################################
 
         ### The REST API Gateway ###
         rest_api = api_gateway.RestApi(
@@ -79,7 +79,7 @@ class ApigwRestEventBridgeStack(Stack):
                 credentials_role=api_gw_service_role,
                 passthrough_behavior=api_gateway.PassthroughBehavior.WHEN_NO_TEMPLATES,
                 request_templates={
-                    "application/json": 
+                    "application/json":
                         """
                         #set($context.requestOverride.header.X-Amz-Target = "AWSEvents.PutEvents")
                         #set($context.requestOverride.header.Content-Type = "application/x-amz-json-1.1")
@@ -98,7 +98,7 @@ class ApigwRestEventBridgeStack(Stack):
                 }
             )
         )
-        
+
         ### A POST method added to the REST API which points to the integration  ###
         rest_api.root.add_method("POST", event_bridge_rest_api_integration,
                              request_parameters={

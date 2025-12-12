@@ -56,7 +56,7 @@ class EventbridgePipesSqsToEventbridgeCdkPythonStack(Stack):
                 })
             )
         )
-        
+
         # Output
         CfnOutput(self, "QUEUE_URL", value=source.queue_url)
         CfnOutput(self, "PIPE_ARN", value=pipe.attr_arn)

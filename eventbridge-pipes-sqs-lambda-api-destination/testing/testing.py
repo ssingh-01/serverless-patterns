@@ -41,6 +41,3 @@ response = client.send_message_batch(
     QueueUrl= sqs_queue_url,
     Entries = entries
     )
-
-
-

@@ -4,9 +4,9 @@ from botocore.config import Config
 
 
 def lambda_handler(event, context):
-    client = boto3.client('secretsmanager', 
+    client = boto3.client('secretsmanager',
         config=Config(
-            connect_timeout=2, 
+            connect_timeout=2,
             read_timeout=2,
             retries = {
                 'max_attempts': 2,

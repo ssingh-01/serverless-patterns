@@ -13,7 +13,7 @@ exports.handler = async (event) => {
       // Decode base64
       const msg = Buffer.from(record.value, 'base64').toString()
       console.log('Message:', msg)
-    }) 
+    })
   }
 
 }

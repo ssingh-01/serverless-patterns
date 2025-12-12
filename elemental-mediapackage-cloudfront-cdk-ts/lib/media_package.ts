@@ -11,8 +11,8 @@
  *  and limitations under the License.
  */
 
- import { 
-  Aws, 
+ import {
+  Aws,
   aws_mediapackage as mediapackage } from "aws-cdk-lib";
 import { Construct } from "constructs";
 import { loadMediaPackageConfig } from "../helpers/configuration";
@@ -26,16 +26,16 @@ export class MediaPackageCdnAuth extends Construct {
   public readonly mssEndpoint: string;
   public readonly myChannelArn: string;
   public readonly myChannelName: string;
-  
 
-  constructor(scope: Construct, 
-    id: string, 
-    roleEMP: string, 
+
+  constructor(scope: Construct,
+    id: string,
+    roleEMP: string,
     props: Secrets){
     super(scope, id);
     const myMediaPackageChannelName=Aws.STACK_NAME + "_MediaPackageChannel"
     const config = loadMediaPackageConfig();
-  
+
     //👇 Creating EMP channel
     this.myChannel = new mediapackage.CfnChannel(this, "MyCfnChannel", {
       id: myMediaPackageChannelName,
@@ -44,7 +44,7 @@ export class MediaPackageCdnAuth extends Construct {
 
 
     //👇 HLS Packaging & endpoint with CDN authorization
-    const hlsPackage: mediapackage.CfnOriginEndpoint.HlsPackageProperty = { 
+    const hlsPackage: mediapackage.CfnOriginEndpoint.HlsPackageProperty = {
       adMarkers: config.ad_markers,
       adTriggers: ['BREAK',
         'DISTRIBUTOR_ADVERTISEMENT',
@@ -124,7 +124,7 @@ export class MediaPackageCdnAuth extends Construct {
 
    //👇 CMAF Packaging & endpoint with CDN authorization
    const cmafPackage: mediapackage.CfnOriginEndpoint.CmafPackageProperty = {
-      
+
     hlsManifests: [{
       id: Aws.STACK_NAME + "-cmaf-",
       // the properties below are optional

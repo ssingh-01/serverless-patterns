@@ -17,7 +17,7 @@ export class CdkStack extends Stack {
     const vpc = new Vpc(this, 'Vpc', {
       cidr: '10.0.0.0/16',
       natGateways: 0,
-      subnetConfiguration: [   { name: 'aurora_isolated_', subnetType: SubnetType.ISOLATED } ] }); 
+      subnetConfiguration: [   { name: 'aurora_isolated_', subnetType: SubnetType.ISOLATED } ] });
 
     const subnetIds: string[] = [];
     vpc.isolatedSubnets.forEach((subnet, index) => { subnetIds.push(subnet.subnetId); });
@@ -62,7 +62,7 @@ export class CdkStack extends Stack {
     new CfnOutput(this, 'VpcSubnetIds', {
       value: JSON.stringify(subnetIds)
     });
-    
+
     new CfnOutput(this, 'VpcDefaultSecurityGroup', {
       value: vpc.vpcDefaultSecurityGroup
     });

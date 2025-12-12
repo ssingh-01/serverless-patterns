@@ -5,12 +5,15 @@
   "main": "app.js",
   "author": "SAM CLI",
   "license": "MIT",
-  "dependencies": {
-  },
+  "dependencies": {},
   "scripts": {
     "test": "mocha tests/unit/",
     "debug": "node --inspect=5859 app.js",
-    "locally": "node app.js"
+    "locally": "node app.js",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
   },
   "devDependencies": {
     "chai": "^4.2.0",

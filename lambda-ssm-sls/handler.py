@@ -6,7 +6,7 @@ import base64
 from botocore.exceptions import ClientError
 
 ssm = boto3.client("ssm")
-    
+
 param_name = os.environ.get('PARAMETER_NAME')
 
 def get(event, context):
@@ -34,5 +34,4 @@ def put(event, context):
         }
     except ClientError as e:
         print(e)
-        return None    
-
+        return None

@@ -11,7 +11,7 @@ class AmplifyWebAppConstruct extends Construct {
     constructor(scope, id, props) {
         super(scope, id);
 
-        // Create a new CodeCommit Repository from a local repository or folder 
+        // Create a new CodeCommit Repository from a local repository or folder
         const repo = new codecommit.Repository(this, 'Repository', {
             repositoryName: 'webapp-repository',
             code: codecommit.Code.fromDirectory('local-webapp-code'), // required property
@@ -61,7 +61,7 @@ class AmplifyWebAppConstruct extends Construct {
         const customResourceRole = new iam.Role(this, 'CustomResourceRole', {
             assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
         });
-          
+
         // Give the custom resource IAM role permissions to Amplify
         customResourceRole.addToPolicy(new iam.PolicyStatement({
             actions: ['amplify:*'],
@@ -73,7 +73,7 @@ class AmplifyWebAppConstruct extends Construct {
             onCreate: {
                 service: 'Amplify',
                 action: 'startJob',
-                parameters: { 
+                parameters: {
                     appId: cfnApp.attrAppId,
                     branchName: 'main',
                     jobType: 'RELEASE'
@@ -88,7 +88,7 @@ class AmplifyWebAppConstruct extends Construct {
             value: `https://main.${cfnApp.attrDefaultDomain}`,
             exportName: 'WebApp',
             });
-        
+
         new CfnOutput(this, 'AppID', {
             value: cfnApp.attrAppId,
             exportName: 'AppID',

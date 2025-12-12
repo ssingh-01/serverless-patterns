@@ -12,7 +12,7 @@ def lambda_handler(event, context):
         'text': event['Records'][0]['Sns']['Message'],
         'icon_emoji': '',
         }
-        
+
     #when using teams
     #url = "https://outlook.office.com/webhook/xxxxxxx"
     #msg = {"text": event["Records"][0]["Sns"]["Message"]}

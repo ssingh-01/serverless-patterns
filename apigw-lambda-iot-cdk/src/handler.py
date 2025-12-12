@@ -1,4 +1,4 @@
-# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. 
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 
 import os
@@ -25,7 +25,7 @@ def handler(event, context):
         return {
             "statusCode": 500,
         }
-    
+
     message = data['payload']
 
     response = iotdata_client.publish(

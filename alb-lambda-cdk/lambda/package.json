@@ -1,8 +1,14 @@
 {
-    "name": "Lambda",
-    "version": "1.0.0",
-    "description": "Lambdas to consume via ALB",
-    "private": true,
-    "license": "MIT",
-    "dependencies": {}
+  "name": "Lambda",
+  "version": "1.0.0",
+  "description": "Lambdas to consume via ALB",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {},
+  "scripts": {
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  }
 }

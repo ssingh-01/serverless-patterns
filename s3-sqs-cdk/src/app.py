@@ -12,14 +12,14 @@ class S3SQSStack(Stack):
     def __init__(self, app: App, id: str) -> None:
         super().__init__(app, id)
 
-        
+
         # SQS queue
         queue = sqs.Queue(self, 's3-to-sqs-test')
 
         bucket = s3.Bucket(self, "MyBucket")
         bucket.add_event_notification(s3.EventType.OBJECT_CREATED, s3n.SqsDestination(queue))
 
-        
+
         # Output information about the created resources
         CfnOutput(self, 'sqsQueueUrl',
                       value=queue.queue_url,

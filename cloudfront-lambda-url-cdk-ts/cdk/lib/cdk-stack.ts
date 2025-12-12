@@ -42,7 +42,7 @@ export class CdkStack extends cdk.Stack {
 
     /**
      * Extracts the domain from a Lambda URL
-     * 
+     *
      * Example: https://my-lambda.execute-api.us-east-1.amazonaws.com/ -> my-lambda.execute-api.us-east-1.amazonaws.com
      */
     getURLDomain(lambdaUrl: lambda.FunctionUrl) {

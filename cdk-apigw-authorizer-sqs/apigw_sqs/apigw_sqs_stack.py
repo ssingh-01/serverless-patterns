@@ -18,11 +18,11 @@ class ApigwSqsStack(core.Stack):
 
         sqs_queue_name = params["storage_sqs_queue_name"]
         aws_region =params["aws_region_name"]
-       
-       
+
+
 # Create a SQS queue for storing message that APIGateway will receive.
-        sqs_queue = sqs.Queue(self, 
-                    'storagesqs',          
+        sqs_queue = sqs.Queue(self,
+                    'storagesqs',
                     queue_name = sqs_queue_name,
                     encryption = sqs.QueueEncryption.KMS_MANAGED
         )
@@ -38,12 +38,12 @@ class ApigwSqsStack(core.Stack):
 # Create an IAM  apigateway execution role.
         apigw_role = iam.Role(self, "apigw_role",
                     assumed_by=iam.CompositePrincipal(
-                            iam.ServicePrincipal("apigateway.amazonaws.com"), 
+                            iam.ServicePrincipal("apigateway.amazonaws.com"),
                             iam.ServicePrincipal("lambda.amazonaws.com")
-                    ),       
+                    ),
                     description="This is the role for apigateway to access SQS queue."
         )
-# Attach policy to the role.       
+# Attach policy to the role.
         apigw_role.attach_inline_policy(sqs_inline_policy)
 
 # Create new Integration Options that can for adding request paramaters and templates.
@@ -59,20 +59,20 @@ class ApigwSqsStack(core.Stack):
                     integration_responses=[apigateway.IntegrationResponse(status_code="200")],
         )
 
-# Create new apigateway rest api.      
+# Create new apigateway rest api.
         apigw = apigateway.RestApi(self, 'sqsapi-noauth',
                 description ='This api will insert data into SQS ' + sqs_queue.queue_name,
                 endpoint_types =[apigateway.EndpointType.REGIONAL]
         )
-        
-# Create a apigateway resource method with authorizer needed   
+
+# Create a apigateway resource method with authorizer needed
 
         apigw_method = apigw.root.add_resource('sqs').add_method('POST',
             apigateway.AwsIntegration(
                 region = aws_region,
                 service = 'sqs',
                 integration_http_method = 'POST',
-                path = sqs_queue.queue_name, 
+                path = sqs_queue.queue_name,
                 options = integration_options
             ),
             method_responses=[apigateway.MethodResponse(status_code="200")],

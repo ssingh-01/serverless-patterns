@@ -3,7 +3,7 @@ import boto3
 import os
 
 def lambda_handler(event, context):
- 
+
     body=json.loads(event['body'])
     sqs = boto3.client('sqs')
     url=os.getenv('SQSqueueName')

@@ -25,7 +25,7 @@ module.exports.handler = async (event) => {
           existsError.code = 404;
           throw existsError;
         }
-        
+
     }, () => console.log("Retrying due to OCC conflict..."));
     return {
         'statusCode': 200,

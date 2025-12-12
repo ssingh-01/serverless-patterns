@@ -29,7 +29,7 @@ import { loadMediaPackageConfig } from "../helpers/configuration";
 export class StreamingStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-       
+
       const configMediaPackage = loadMediaPackageConfig();
       var mediaPackageChannel: MediaPackageCdnAuth;
       var mediaLiveChannel: MediaLive;
@@ -81,7 +81,7 @@ export class StreamingStack extends Stack {
             "MyMediaPackageChannel"
           );
       }
-   
+
 
       //Create Media Live Channel
       mediaLiveChannel = new MediaLive(
@@ -92,7 +92,7 @@ export class StreamingStack extends Stack {
 
       //👇Add dependencyto wait for MediaPackage channel to be ready before deploying MediaLive & MediaTailor
       mediaLiveChannel.node.addDependency(mediaPackageChannel);
-  
+
 
 
     //👇 Generating Cfn output (TbD CMAF output is not displaying)

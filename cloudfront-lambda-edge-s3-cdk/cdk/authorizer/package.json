@@ -8,5 +8,11 @@
   "dependencies": {
     "aws-jwt-verify": "^3.2.0",
     "@aws-sdk/client-ssm": "^3.241.0"
+  },
+  "scripts": {
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
   }
 }

@@ -23,11 +23,10 @@ def lambda_handler(event, context):
     message=event['message']
     destination_email=event['email']
     formatted_expirationDate= datetime.strptime(sendTime,"%Y-%m-%dT%H:%M:%SZ")
-    
+
     lambda_target_template= {
         'Arn': 'arn:aws:scheduler:::aws-sdk:ses:sendEmail',
         'RoleArn': os.environ['SCHEDULER_ROLE_ARN'],
         'Input': "{\"Destination\": {\"ToAddresses\": [\"" + destination_email + "\"] }, \"Message\": {\"Body\": {\"Text\": {\"Data\": \"" + message + "\"}}, \"Subject\": {\"Data\": \"Reminder Email\"}}, \"Source\": \"" + os.environ['SES_SENDER_IDENTITY'] + "\"}"
         }
     create_scheduler(formatted_expirationDate, lambda_target_template)
-    

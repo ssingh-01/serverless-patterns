@@ -23,14 +23,14 @@ export class MyCdkProjectStack extends cdk.Stack {
 
     // Add S3 object created event notification to the SQS queue
     bucket.addObjectCreatedNotification(new s3n.SqsDestination(queue));
-    
+
     // Create DynamoDB table
     const table = new dynamodb.Table(this, 'EmployeeInfoTable', {
       tableName: 'employeeInfoNew',
       partitionKey: { name: 'email', type: dynamodb.AttributeType.STRING },
       removalPolicy: cdk.RemovalPolicy.DESTROY,
     });
-    
+
     // Create a Lambda function
     const lambdaFn = new lambda.Function(this, 'MyLambdaFunction', {
       runtime: lambda.Runtime.PYTHON_3_8,
@@ -40,7 +40,7 @@ export class MyCdkProjectStack extends cdk.Stack {
 
     // Add SQS queue as an event source for the Lambda function
     lambdaFn.addEventSource(new sqsevts.SqsEventSource(queue));
-    
+
         // Grant S3 read permission to the Lambda function
     const s3ReadWritePolicy = new iam.PolicyStatement({
       effect: iam.Effect.ALLOW,
@@ -48,10 +48,10 @@ export class MyCdkProjectStack extends cdk.Stack {
       resources: [bucket.bucketArn + '/*'],
     });
     lambdaFn.addToRolePolicy(s3ReadWritePolicy);
-    
+
     // Grant read/write permissions to the DynamoDB table
     table.grantReadWriteData(lambdaFn);
-    
+
     // Output the resource names
     new cdk.CfnOutput(this, 'BucketNameOutput', {
       value: bucket.bucketName,

@@ -3,7 +3,7 @@
  */
 
 const AWS = require('aws-sdk')
-AWS.config.region = process.env.AWS_REGION 
+AWS.config.region = process.env.AWS_REGION
 const sqs = new AWS.SQS({apiVersion: '2012-11-05'})
 
 // The Lambda handler
@@ -13,7 +13,7 @@ exports.handler = async (event) => {
     MessageBody: `Message at ${Date()}`,
     QueueUrl: process.env.SQSqueueName
   }
-  
+
   // Send to SQS
   const result = await sqs.sendMessage(params).promise()
   console.log(result)

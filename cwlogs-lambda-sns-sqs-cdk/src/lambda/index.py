@@ -14,7 +14,7 @@ sns_client = boto3.client("sns")
 
 def lambda_handler(event, context):
     logger.debug("request: " + json.dumps(event))
-    
+
     compressed_payload = b64decode(event["awslogs"]["data"])
     json_payload = zlib.decompress(compressed_payload, 16+zlib.MAX_WBITS)
 

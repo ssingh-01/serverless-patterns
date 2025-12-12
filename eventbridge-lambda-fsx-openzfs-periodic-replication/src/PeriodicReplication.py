@@ -129,4 +129,3 @@ def lambda_handler(event, context):
 
     deleteSnapshots()
     print ("function completed")
-

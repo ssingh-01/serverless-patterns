@@ -99,6 +99,6 @@ export class S3ToEventbridgeAutomaticClaimCheckPatternStack extends cdk.Stack {
       eventBus: customEventBus,
     }).addTarget(new events_targets.LambdaFunction(claimProcessedConsumer));
 
-   
+
   }
 }

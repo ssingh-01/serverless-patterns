@@ -2,7 +2,7 @@ import json, base64
 import logging as log
 
 def lambda_handler(event, context):
-    
+
     print("Target Lambda function invoked")
     print(event)
     if 'rmqMessagesByQueue' not in event:

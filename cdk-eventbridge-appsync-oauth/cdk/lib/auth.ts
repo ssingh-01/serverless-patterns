@@ -15,7 +15,7 @@ export class Auth extends Construct {
 
   constructor(scope: Construct, id: string, props: AuthProps) {
     super(scope, id);
-    
+
     const userPool = new UserPool(this, "AppUserPool")
 
     userPool.addDomain("UserPoolDomain", {

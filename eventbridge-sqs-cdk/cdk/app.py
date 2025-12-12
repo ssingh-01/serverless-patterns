@@ -44,4 +44,4 @@ class EventBridgeSQSStack(Stack):
 
 app = App()
 EventBridgeSQSStack(app, "EventBridgeSQSExample")
-app.synth() 
+app.synth()

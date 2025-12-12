@@ -18,7 +18,7 @@ print(s3ObjectKey)
 try:
     s3Response = s3Client.get_object(Bucket=s3Bucket,Key=s3ObjectKey)
     data = s3Response['Body'].read().decode('utf-8').splitlines(True)
-    
+
     #implement business logic to process file
 
     result = {
@@ -27,7 +27,7 @@ try:
         "processing_date": processing_date
     }
     print(result)
-    
+
 
 except Exception as e:
     result = {
@@ -35,10 +35,5 @@ except Exception as e:
         "data": data,
         "processing_date": processing_date
     }
-    
+
     print(result)
-
-    
-
-
-    

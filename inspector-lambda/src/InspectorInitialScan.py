@@ -15,26 +15,26 @@ def handler(event, context):
     message = event
 
     print("From EventBridge: " + str(message))
-    
+
     todays_date = format_date(datetime.today())
-    
+
     write_to_s3(message, todays_date)
     return message
-    
+
 # Save JSON data file to S3
 def write_to_s3(message, todays_date):
-    
+
     event_id = message['id']
-    
+
     filePath = todays_date
-    
+
     response = bucket.put_object(
         Body = json.dumps(message).encode('UTF-8'),
         Key = f'initial-scans/{filePath}/{event_id}.json'
     )
 
     return response
-    
+
 # Return a date with format YYYY-MM-DD
 def format_date(date_object):
 

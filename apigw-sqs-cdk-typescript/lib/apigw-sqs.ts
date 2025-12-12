@@ -95,7 +95,7 @@ export class ApiGwSqsConstruct extends Construct {
               {
               statusCode: '400',
               },
-              { 
+              {
               statusCode: '200',
               },
               {

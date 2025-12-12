@@ -1,4 +1,4 @@
-import { 
+import {
   aws_iam as iam,
   aws_stepfunctions as sfn,
   aws_events as events,
@@ -26,16 +26,16 @@ export interface S3EventbridgeStepFunctionsProps {
   sourceBucket: s3.IBucket,
   /**
    * The event pattern to trigger the target action
-   * 
+   *
    * @default - Object created in S3 source bucket
    */
   eventPattern ?: events.EventPattern,
   /**
    * Determines whether a dead letter queue will be created for the event rule
-   * @default true 
+   * @default true
    */
   deadLetterQueue ?: boolean,
-  
+
 }
 
 export class S3EventbridgeStepFunctions extends Construct {
@@ -43,13 +43,13 @@ export class S3EventbridgeStepFunctions extends Construct {
    * The event rule created in this construct
    */
   public readonly eventRule: events.Rule;
-  
+
   constructor(scope: Construct, id: string, props: S3EventbridgeStepFunctionsProps) {
     super(scope, id);
 
     props.sourceBucket.enableEventBridgeNotification();
 
-    
+
     this.eventRule = new events.Rule(
       this,
       "EventsRule",
@@ -68,7 +68,7 @@ export class S3EventbridgeStepFunctions extends Construct {
         }}
       );
     }
-    
+
     const eventRole = new iam.Role(
       this,
       "eventRole",
@@ -87,7 +87,7 @@ export class S3EventbridgeStepFunctions extends Construct {
       }));
     } else {
       const dlq = new sqs.Queue(
-        this, 
+        this,
         'DeadLetterQueue',
         {
           encryption: sqs.QueueEncryption.SQS_MANAGED,
@@ -100,6 +100,6 @@ export class S3EventbridgeStepFunctions extends Construct {
         role: eventRole,
       }));
     }
-    
+
   }
 }

@@ -27,7 +27,7 @@ export class ApiGwHttpLambdaDocumentDbStack extends cdk.Stack {
       natGateways: 1
     });
 
-    // Create API Gateway 
+    // Create API Gateway
     const httpApi = new apigw.HttpApi(this, 'HttpApiGateway', {
       apiName: 'ApiGatewqyToLambda',
       description: 'Integration between API Gateway HTTP and the Lambda function',
@@ -49,12 +49,12 @@ export class ApiGwHttpLambdaDocumentDbStack extends cdk.Stack {
 
     // allow Document DB access from the VPC
     docDbcluster.connections.allowFrom(ec2.Peer.ipv4(vpc.vpcCidrBlock), ec2.Port.tcp(27017));
-    
-    
+
+
     // destroy Document DB cluster when stack is destroye - remove for production use
     docDbcluster.applyRemovalPolicy(cdk.RemovalPolicy.DESTROY);
 
-    //AWS Secrets Manager secret for the DocumentDb 
+    //AWS Secrets Manager secret for the DocumentDb
     const dbSecret = docDbcluster.secret!;
 
     // Lambda function which is conncted to the DocumentDb
@@ -69,7 +69,7 @@ export class ApiGwHttpLambdaDocumentDbStack extends cdk.Stack {
       vpc: vpc, //Lambda needs to be in the VPC which has a route to the DocumentDB database
       vpcSubnets: {
         subnetType: ec2.SubnetType.PRIVATE_WITH_EGRESS,
-      },      
+      },
       bundling: {
         commandHooks: {
           afterBundling: (inputDir: string, outputDir: string): string[] => [
@@ -78,7 +78,7 @@ export class ApiGwHttpLambdaDocumentDbStack extends cdk.Stack {
           beforeBundling: (inputDir: string, outputDir: string): string[] => [],
           beforeInstall: (inputDir: string, outputDir: string): string[] => [],
         },
-      },      
+      },
     });
 
     // Grant Lambda function access to AWS Secrets Manager secret

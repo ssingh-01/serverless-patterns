@@ -1,14 +1,18 @@
 {
-    "name": "elasticache-redisaccess",
-    "version": "1.0.0",
-    "description": "pattern to integrate to elasticache-redis cluster",
-    "main": "index.js",
-    "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
-    "author": "",
-    "license": "ISC",
-    "dependencies": {
-        "ioredis": "^5.3.1"
-    }
+  "name": "elasticache-redisaccess",
+  "version": "1.0.0",
+  "description": "pattern to integrate to elasticache-redis cluster",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ioredis": "^5.3.1"
+  }
 }

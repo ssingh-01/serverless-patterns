@@ -17,8 +17,8 @@ export class PipelineStack extends Stack {
     super(app, id, props);
 
     const repository = codecommit.Repository.fromRepositoryName(
-      this, 
-      "ImportedRepo", 
+      this,
+      "ImportedRepo",
       "serverless-patterns"  // TODO: Replace this with the name of your AWS CodeCommit repository
     );
 
@@ -59,8 +59,8 @@ export class PipelineStack extends Stack {
     ];
 
     const deployedPipelineRole = new PipelineRole(
-      this, 
-      "PipelineRole", 
+      this,
+      "PipelineRole",
       { roles: [e2eBuildRole.roleArn] }
     ).role;
     const deployedPipeline = new codepipeline.Pipeline(

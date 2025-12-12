@@ -11,7 +11,7 @@ const aws_cognito_1 = require("aws-cdk-lib/aws-cognito");
 class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
     constructor(scope, id, props) {
         super(scope, id, props);
-        // Kms key for Cognito custom sms sender 
+        // Kms key for Cognito custom sms sender
         const cognito_custom_sms_sender_kmskey = new kms.Key(this, 'cognito-customsmssender-kmskey', {
             removalPolicy: aws_cdk_lib_1.RemovalPolicy.DESTROY,
             pendingWindow: aws_cdk_lib_1.Duration.days(7),
@@ -123,7 +123,7 @@ class CognitoSnsSmsOriginationIdentityStack extends cdk.Stack {
         });
         //Enable CustomSMSSender Lambda trigger
         cognito_custom_sms_sender_userpool.addTrigger(aws_cognito_1.UserPoolOperation.CUSTOM_SMS_SENDER, cognito_custom_sms_sender_lambda_function);
-        //Creating Cognito pool app client 
+        //Creating Cognito pool app client
         const cognito_custom_sms_sender_client_app = cognito_custom_sms_sender_userpool.addClient("cognito-custom-sms-sender-app-client", {
             userPoolClientName: "cognito-custom-sms-sender-client-app-id"
         });

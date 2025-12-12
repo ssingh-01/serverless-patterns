@@ -34,7 +34,7 @@ describe("AppSync connections", () => {
                 }
             }
         })
-    
+
         console.log(mutationPromise)
         expect(mutationPromise.data).toBeDefined()
     });
@@ -60,7 +60,7 @@ describe("AppSync connections", () => {
                 }
             }
         }) as GraphQLResult
-    
+
         console.log(mutationPromise)
         expect(mutationPromise?.errors?.shift()?.errorType).toBe("Unauthorized")
     })

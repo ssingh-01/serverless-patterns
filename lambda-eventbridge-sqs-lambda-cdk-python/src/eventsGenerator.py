@@ -15,20 +15,20 @@ def lambda_handler(event, context):
     for client_id_key_loop, preference_distribution in client_id_preference_dict.items():
         response = event_bridge.put_events(
             Entries=[
-                        {                            
-                            'Source': 'content-generator',                            
-                            'DetailType': 'Client-data',                            
+                        {
+                            'Source': 'content-generator',
+                            'DetailType': 'Client-data',
                             'Detail': json.dumps(
-                                    {'clientId': client_id_key_loop, 
-                                     'batchId':batch_id,                             
-                                     'preferenceDistribution': preference_distribution,                                      
+                                    {'clientId': client_id_key_loop,
+                                     'batchId':batch_id,
+                                     'preferenceDistribution': preference_distribution,
                                      })
-                        }                
-                    ]           
+                        }
+                    ]
                     )
         print('Sent event '+client_id_key_loop+' '+preference_distribution)
-        
-          
+
+
     return {
         'statusCode': 200,
         'body': json.dumps('Completed')

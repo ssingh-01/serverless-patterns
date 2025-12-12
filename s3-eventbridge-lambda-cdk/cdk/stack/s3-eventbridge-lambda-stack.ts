@@ -61,6 +61,6 @@ export class CdkStack extends Stack {
     new CfnOutput(this, 'S3BucketName', { value: bucket.bucketName });
     new CfnOutput(this, 'LambdaFunctionARN', { value: lambdaFn.functionArn });
     new CfnOutput(this, 'EventBridgeRuleARN', { value: rule.ruleArn });
-    
+
   }
 }

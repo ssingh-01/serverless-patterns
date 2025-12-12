@@ -12,7 +12,7 @@ exports.handler = async event => {
   const { text } = event
 
   const body = {
-    "prompt": `provide a summary of the following text in 5 bulletpoints; 
+    "prompt": `provide a summary of the following text in 5 bulletpoints;
     extract 5 tags to categorize the article in a CMS;
     provide output as a json object with properties :
     "summary" as a list of bulletpoints and "tags" as a list of tags;
@@ -35,7 +35,7 @@ exports.handler = async event => {
   }
 
   const command = new InvokeModelCommand(params)
-  
+
   let data, completions
 
   try {
@@ -44,7 +44,7 @@ exports.handler = async event => {
     completions = JSON.parse(new TextDecoder().decode(data.body)).completions
     console.log(JSON.parse(completions[0].data.text))
 
-    
+
   }
   catch (error) {
     console.error(error)

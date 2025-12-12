@@ -6,7 +6,11 @@
   "scripts": {
     "localGetTest": "sls invoke local --function hellolambda --path test/getHello.json ",
     "localPostTest": "sls invoke local --function hellolambda --path test/postHello.json ",
-    "localDeleteTest": "sls invoke local --function hellolambda --path test/deleteHello.json "
+    "localDeleteTest": "sls invoke local --function hellolambda --path test/deleteHello.json ",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
   },
   "repository": {
     "type": "git",

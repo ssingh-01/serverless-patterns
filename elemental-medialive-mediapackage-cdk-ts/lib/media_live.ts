@@ -65,7 +65,7 @@ export class MediaLive extends Construct {
       assumedBy: new iam.ServicePrincipal("medialive.amazonaws.com"),
     });
 
-   //👇Generate Security Groups for RTP and RTMP (Push) inputs 
+   //👇Generate Security Groups for RTP and RTMP (Push) inputs
     const mediaLiveSG = new medialive.CfnInputSecurityGroup(
       this,
       "MediaLiveInputSecurityGroup",
@@ -104,7 +104,7 @@ export class MediaLive extends Construct {
         subnetIds: [''],
       },
     };
-    
+
 
       //👇1.1 Testing the Input Type
       switch (config.inputType) {
@@ -121,7 +121,7 @@ export class MediaLive extends Construct {
             inputDevices: destinationValue ,
           };
         break;
-  
+
         case "RTP_PUSH":
           cfnInputProps = {
             name: inputName,
@@ -238,6 +238,6 @@ export class MediaLive extends Construct {
     this.myChannelName=myMediaLiveChannelName;
     this.myChannelArn=this.channelLive.attrArn;
     this.myChannelInput=inputName;
-    
+
   }
 }

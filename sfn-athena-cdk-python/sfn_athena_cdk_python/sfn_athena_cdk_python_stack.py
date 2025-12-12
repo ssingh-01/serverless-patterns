@@ -161,4 +161,3 @@ class SfnAthenaCdkPythonStack(Stack):
             value = workflow.state_machine_arn,
             export_name = 'StepFunctionArn',
             description = 'Step Function arn')
-

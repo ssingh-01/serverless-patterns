@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const { App } = require('aws-cdk-lib');       
+const { App } = require('aws-cdk-lib');
 const { LambdaCloudWatchCdkStack } = require('../lib/lambda-cloudwatch-cdk-stack');
 
 const app = new App();

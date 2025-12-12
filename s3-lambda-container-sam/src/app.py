@@ -11,6 +11,6 @@ def lambda_handler(event, context):
 
     obj = s3.get_object(Bucket=bucket, Key=key)
     lines = obj['Body'].read().decode('utf-8').splitlines()
-    
+
     print("Lines:")
     print(lines)

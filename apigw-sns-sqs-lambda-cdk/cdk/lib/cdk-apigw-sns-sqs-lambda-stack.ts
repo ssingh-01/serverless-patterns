@@ -20,7 +20,7 @@ export class CdkApigwSnsSqsLambdaStack extends Stack {
 
     const topic = new sns.Topic(this, 'topic')
 
-    const subscriberQueueOne = new sqs.Queue(this, 'SubscriberQueueOne');    
+    const subscriberQueueOne = new sqs.Queue(this, 'SubscriberQueueOne');
     topic.addSubscription(new subscriptions.SqsSubscription(subscriberQueueOne));
     const workerLambdaTypeOne = new lambda.Function(this, 'workerLambdaTypeOneHandler',{
       runtime: lambda.Runtime.NODEJS_14_X,
@@ -57,7 +57,7 @@ export class CdkApigwSnsSqsLambdaStack extends Stack {
         integrationHttpMethod: 'POST',
         path: `${Aws.ACCOUNT_ID}/${topic.topicName}`,
         options: {
-          credentialsRole: gatewayExecutionRole, 
+          credentialsRole: gatewayExecutionRole,
           passthroughBehavior: apigateway.PassthroughBehavior.NEVER,
           requestParameters: {
             "integration.request.header.Content-Type": `'application/x-www-form-urlencoded'`,

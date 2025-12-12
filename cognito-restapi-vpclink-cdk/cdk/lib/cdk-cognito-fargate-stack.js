@@ -161,7 +161,7 @@ class CdkCognitoFargateStack extends Stack {
     const link = new apigateway.VpcLink(this, "VpcLink", {
       targets: [service.loadBalancer]
     });
-    
+
     const auth = new apigateway.CognitoUserPoolsAuthorizer(this, "Authorizer", {
       cognitoUserPools: [pool]
     });

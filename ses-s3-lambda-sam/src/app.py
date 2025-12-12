@@ -7,7 +7,7 @@ s3 = boto3.client('s3')
 
 def lambda_handler(event, context):
 
-    # Get the S3 bucket and object key from the event 
+    # Get the S3 bucket and object key from the event
     bucket = event['Records'][0]['s3']['bucket']['name']
     key = event['Records'][0]['s3']['object']['key']
 
@@ -20,7 +20,7 @@ def lambda_handler(event, context):
 
     # Print subject, body, attachments etc.
     print(f"Subject: {msg['Subject']}")
-    
+
     if msg.is_multipart():
         for part in msg.walk():
             content_type = part.get_content_type()
@@ -29,7 +29,7 @@ def lambda_handler(event, context):
                 # Get the email body
                 if content_type == "text/plain" and "attachment" not in content_disposition:
                     print(f"Body: {part.get_payload(decode=True)}")
-                # Get the attachments 
+                # Get the attachments
                 if "attachment" in content_disposition:
                     filename = part.get_filename()
                     print(f"Attachment: {filename}")

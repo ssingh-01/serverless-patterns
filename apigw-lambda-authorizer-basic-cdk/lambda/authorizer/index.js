@@ -12,7 +12,7 @@ exports.handler = async (event) => {
         const isUserAuthorizer = (retrievedPassword && retrievedPassword === credentials.password) ? 'Allow': 'Deny';
         const iamPolicy = generatePolicy(credentials.username, isUserAuthorizer, event.methodArn);
 
-        
+
 
         return iamPolicy;
     } catch (error) {

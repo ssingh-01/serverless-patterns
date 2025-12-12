@@ -17,7 +17,7 @@ def handler(event, context):
             "pathParameters": event.get("pathParameters", {}),
 
             # https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
-            "environ": dict(os.environ), 
+            "environ": dict(os.environ),
         }
 
         response = {

@@ -14,13 +14,13 @@ logging.info(f"Loaded endpoint uri from environemt variable: {endpoint}")
 api_client = boto3.client('apigatewaymanagementapi',endpoint_url=endpoint)
 
 def lambda_handler(event, context):
-    
+
     if event['Records']:
 
         json_dump = json.dumps(event['Records'])
         logging.info(f"json: {json_dump}")
         message = "Received record data!"
-        
+
         for record in event['Records']:
             connection_id = record["messageAttributes"]["connectionId"]["stringValue"]
             response = {

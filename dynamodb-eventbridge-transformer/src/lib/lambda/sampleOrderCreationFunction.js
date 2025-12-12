@@ -28,7 +28,7 @@ async function writeToDb(item) {
 }
 
 exports.handler = async function (event, context) {
-    
+
     var items = [testOrderWithoutItem, testOrderWithOneItem, testOrderWithThreeItems];
     console.log("items:", items);
 

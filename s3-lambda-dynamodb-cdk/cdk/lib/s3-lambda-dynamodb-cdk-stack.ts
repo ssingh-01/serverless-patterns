@@ -11,7 +11,7 @@ import { BillingMode } from 'aws-cdk-lib/aws-dynamodb';
 export class S3LambdaDynamodbCdkStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    
+
     const dataObjectParam = new CfnParameter(this, 'dataObject', {
       type: 'String',
       description : 'Enter the name of the data object (For Example: product, customer, or order)',

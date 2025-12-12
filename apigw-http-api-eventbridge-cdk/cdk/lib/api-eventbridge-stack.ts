@@ -30,7 +30,7 @@ export class ApiEventbridgeStack extends Stack {
     });
 
     eventLoggerRule.addTarget(new CloudWatchLogGroup(logGroup));
-  
+
 
     /* API */
     const httpApi = new HttpApi(this, 'MyHttpApi');
@@ -58,7 +58,7 @@ export class ApiEventbridgeStack extends Stack {
         credentialsArn: apiRole.roleArn,
         requestParameters: {
           Source: 'WebApp',
-          DetailType: 'MyDetailType', 
+          DetailType: 'MyDetailType',
           Detail: '$request.body',
           EventBusName: eventBus.eventBusArn,
         },
@@ -72,8 +72,8 @@ export class ApiEventbridgeStack extends Stack {
       routeKey: 'POST /',
       target: `integrations/${eventbridgeIntegration.ref}`,
     });
-    
-    
+
+
     new CfnOutput(this, 'apiUrl', { value: httpApi.url!, description: "HTTP API endpoint URL" });
   }
 }

@@ -1,7 +1,7 @@
 // Load the AWS SDK for Node.js
 const AWS = require('aws-sdk')
-// Set the region 
-AWS.config.region = process.env.AWS_REGION 
+// Set the region
+AWS.config.region = process.env.AWS_REGION
 const ses = new AWS.SES({apiVersion: '2010-12-01'})
 //Get Email Addresses
 const senderEmailAddress = process.env.SES_SENDER_IDENTITY;
@@ -11,13 +11,13 @@ const senderEmailAddress = process.env.SES_SENDER_IDENTITY;
 exports.handler = async function (event) {
 
 var params = {
-  Destination: { 
+  Destination: {
     ToAddresses: [
         event.ReceiverAddress /* RECEIVER email address */
     ]
   },
-  Message: { 
-    Body: { 
+  Message: {
+    Body: {
       Html: {
        Charset: "UTF-8",
        Data: event.HTMLBody /* customize html version of email body */

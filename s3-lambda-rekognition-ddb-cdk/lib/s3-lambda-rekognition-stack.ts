@@ -5,7 +5,7 @@ import * as path from 'path';
 import * as eventsources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as ddb from 'aws-cdk-lib/aws-dynamodb';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { CfnOutput } from 'aws-cdk-lib'; 
+import { CfnOutput } from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 
 export class S3LambdaRekognitionStack extends Stack {
@@ -15,7 +15,7 @@ export class S3LambdaRekognitionStack extends Stack {
     const bucket = new s3.Bucket(this, 'images-bucket', {
     })
 
-  
+
 
   const dynamoTable = new ddb.Table(this, 'rekognition-table', {partitionKey: {name: 'file_name', type: ddb.AttributeType.STRING}})
 
@@ -62,7 +62,7 @@ new CfnOutput(this, 'DynamoDBTable', {
     value: dynamoTable.tableName,
     description: 'The name of the DynamoDB table created.',
   });
-  
+
 
 }
 }

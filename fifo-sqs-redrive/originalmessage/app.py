@@ -10,5 +10,3 @@ def lambda_handler(event, context):
     message = json.loads(record['body'])
     print(message)
     raise Exception('Failed to process message')
-
- 

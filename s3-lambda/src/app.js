@@ -26,7 +26,7 @@ exports.handler = async (event) => {
 
     // Resize the image
     const data = await resizeImage(s3Object.Body)
-    
+
     // Write to S3
     const commandPut = new PutObjectCommand({
         Bucket: process.env.DESTINATION_BUCKETNAME,

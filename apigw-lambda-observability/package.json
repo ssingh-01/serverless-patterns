@@ -1,9 +1,15 @@
 {
-    "name": "apigw-lambda-observability",
-    "description": "API Gateway/Lambda integration with observability",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "aws-embedded-metrics": "^2.0.4"
-    }
+  "name": "apigw-lambda-observability",
+  "description": "API Gateway/Lambda integration with observability",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "aws-embedded-metrics": "^2.0.4"
+  },
+  "scripts": {
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
+  }
 }

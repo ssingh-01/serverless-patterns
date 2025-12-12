@@ -32,4 +32,3 @@ outputDF = glueContext.write_dynamic_frame.from_options(
     connection_options={"path": output_loc
         },
     format="parquet")
-

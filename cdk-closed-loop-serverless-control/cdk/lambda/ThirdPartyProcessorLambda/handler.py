@@ -16,7 +16,7 @@ def handler(event, context):
 
     cloudwatch.put_metric_data(
         MetricData = [
-            { 
+            {
                 'MetricName': 'APIResponseTime',
                 'Dimensions': [
                     {

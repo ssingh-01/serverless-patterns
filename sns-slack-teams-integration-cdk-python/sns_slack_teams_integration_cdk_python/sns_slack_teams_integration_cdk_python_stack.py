@@ -17,19 +17,19 @@ class SnsSlackTeamsIntegrationCdkPythonStack(Stack):
         lambdaFn = _lambda.Function(self, "SlackTeamsIntegrationLambda",
                                     runtime=_lambda.Runtime.PYTHON_3_8,
                                     code=_lambda.Code.from_asset('lambda'),
-                                    handler="lambda_function.lambda_handler", 
+                                    handler="lambda_function.lambda_handler",
                                     timeout=Duration.seconds(10))
 
         # SNS topic
-        topic = sns.Topic(self, "SlackTeamsIntegrationTopic", 
+        topic = sns.Topic(self, "SlackTeamsIntegrationTopic",
                           display_name="SlackTeamsIntegrationTopic")
 
         # Subscribe Lambda to SNS topic
         topic.add_subscription(subscriptions.LambdaSubscription(lambdaFn))
 
         # Output information about the created resources
-        CfnOutput(self, 'snsTopicArn', 
-                  value=topic.topic_arn, 
+        CfnOutput(self, 'snsTopicArn',
+                  value=topic.topic_arn,
                   description='The ARN of the SNS topic')
-        
+
         CfnOutput(self, 'functionName', value=lambdaFn.function_name, description="The name of the Lambda function")

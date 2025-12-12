@@ -47,7 +47,7 @@ class EventBridgeKinesisFirehoseStack(Stack):
                 "s3:PutObject"],
         ))
 
-        
+
         #add KMS permission to role
         firehose_role.add_to_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
@@ -100,8 +100,6 @@ class EventBridgeKinesisFirehoseStack(Stack):
         CfnOutput(self, "S3 Destination Bucket Name", description="S3 Destination Bucket Name", value=destination_bucket.bucket_name)
 
 
-       
 app = App()
 EventBridgeKinesisFirehoseStack(app, "EventBridgeKinesisFirehoseExample")
 app.synth()
-

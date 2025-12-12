@@ -24,7 +24,6 @@ showing the inheritance hierarchy of the response classes.
 ::
 
 
-
                                  +--------------+
                                  |ResponseParser|
                                  +--------------+

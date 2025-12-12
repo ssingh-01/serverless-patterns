@@ -27,7 +27,7 @@ class LambdaS3TranslateCdkStack(Stack):
                                 encryption=s3.BucketEncryption.S3_MANAGED,
                                 block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
                                 enforce_ssl=True)
-        
+
         python_lambda_kwargs = {
             'handler': 'lambda_function.lambda_handler',
             'runtime': lambda_.Runtime.PYTHON_3_9,

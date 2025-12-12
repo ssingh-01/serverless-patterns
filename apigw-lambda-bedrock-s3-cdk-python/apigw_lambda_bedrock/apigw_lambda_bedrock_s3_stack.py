@@ -28,13 +28,13 @@ class ApigwLambdaBedrockS3Stack(Stack):
 
         #create S3 bucket to store images
         my_bucket = s3.Bucket(
-            self, 
+            self,
             "ImageBucket",
             versioned=True,
             removal_policy=RemovalPolicy.DESTROY,
              auto_delete_objects=True # This will delete the bucket on stack deletion
             )
-        
+
         PIL_layer = _lambda.LayerVersion.from_layer_version_arn(self, "PIL_Layer",'arn:aws:lambda:us-east-1:770693421928:layer:Klayers-p311-Pillow:2')
         boto_layer = _lambda.LayerVersion.from_layer_version_arn(self, "Boto3Layer", 'arn:aws:lambda:us-east-1:770693421928:layer:Klayers-p311-boto3:5')
         # Create the Lambda function and attach the layer

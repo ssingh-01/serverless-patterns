@@ -13,7 +13,7 @@ export class SfnToSfnCdkStack extends Stack {
     super(scope, id, props);
 
     // **********************
-    //  Child State machine 
+    //  Child State machine
     // **********************
     const wait = new sfn.Wait(this, 'WaitXSeconds', {
       time: sfn.WaitTime.secondsPath('$.waitSeconds'),
@@ -45,7 +45,7 @@ export class SfnToSfnCdkStack extends Stack {
     );
 
     // ***********************
-    //  Parent State machine 
+    //  Parent State machine
     // ***********************
     const callSubWorkFlow = new tasks.StepFunctionsStartExecution(this, 'StartSubWorkFlow', {
       stateMachine: childStateMachine,

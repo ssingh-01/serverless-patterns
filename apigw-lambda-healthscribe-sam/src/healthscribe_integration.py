@@ -8,7 +8,7 @@ transcribe = boto3.client('transcribe')
 
 
 def lambda_handler(event, context):
-    
+
     bucket = os.environ['BUCKET_NAME']
     transcribe_service_role = os.environ['TRANSCRIBE_SERVICE_ROLE']
     job_uri = "s3://" + bucket + "/conversation.mp3"
@@ -28,10 +28,10 @@ def lambda_handler(event, context):
             },
             ChannelDefinitions = [
             {
-                'ChannelId': 0, 
+                'ChannelId': 0,
                 'ParticipantRole': 'CLINICIAN'
             }, {
-                'ChannelId': 1, 
+                'ChannelId': 1,
                 'ParticipantRole': 'PATIENT'
             }
             ]

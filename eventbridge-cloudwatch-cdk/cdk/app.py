@@ -46,4 +46,4 @@ class EventBridgeCloudWatchStack(Stack):
 
 app = App()
 EventBridgeCloudWatchStack(app, "EventBridgeCloudWatchExample")
-app.synth() 
+app.synth()

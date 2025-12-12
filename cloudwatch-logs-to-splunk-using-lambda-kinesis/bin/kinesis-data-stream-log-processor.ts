@@ -75,7 +75,7 @@ export class KinesisDataStreamLogProcessorStack extends Stack {
     //create log destination (this doesn't work through CDK and in readme manual step is given)
     const logDest = new logDestination.KinesisDestination(datastream, { role: log_dest_role });
 
- 
+
     //create event source object to associate KDS as trigger for lambda function in next steps
     const evtSrc = new KinesisEventSource(datastream, { retryAttempts: 3, startingPosition: StartingPosition.LATEST });
 
@@ -88,7 +88,7 @@ export class KinesisDataStreamLogProcessorStack extends Stack {
       memorySize: 512,
       timeout: Duration.seconds(300),
       environment: {
-        BUCKET: "",//s3Bucket.bucketName, 
+        BUCKET: "",//s3Bucket.bucketName,
         SPLUNK_HEC_URL: "", //var_splunk_hec_url.valueAsString,
         SPLUNK_HEC_TOKEN: "" //var_splunk_hec_token.valueAsString
       },

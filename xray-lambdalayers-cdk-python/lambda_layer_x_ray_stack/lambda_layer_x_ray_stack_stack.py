@@ -19,16 +19,16 @@ class LambdaLayerXRayStackStack(Stack):
         layerpillow = lambda_.LayerVersion.from_layer_version_arn(self, 'pillowlayerversion', 'Your_Region_Pillow_ARN')
 
          # --------------------------------------------------------
-        # Create buckets for thumbnail 
+        # Create buckets for thumbnail
         # --------------------------------------------------------
 
-        bucket = s3.Bucket(self, 
+        bucket = s3.Bucket(self,
                             id='SourceBucket',
                             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
                             bucket_name='<your-name>-thumbnail-upload-372'
-                        ) 
+                        )
 
-        ResizedBucket = s3.Bucket(self, 
+        ResizedBucket = s3.Bucket(self,
                             id='ResizedBucket',
                             block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
                             bucket_name='<your-name>-thumbnail-upload-372-resized'
@@ -82,7 +82,7 @@ class LambdaLayerXRayStackStack(Stack):
                 role=Role,
                 tracing=lambda_.Tracing.ACTIVE
         )
-        
+
         xray_trace_lambda.add_event_source(eventsources.S3EventSource(bucket,
             events=[s3.EventType.OBJECT_CREATED_PUT],
         ))

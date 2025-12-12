@@ -32,7 +32,7 @@ class ApigwHttpApiLambdaDynamodbPythonCdkStack(Stack):
                 )
             ],
         )
-        
+
         # Create VPC endpoint
         dynamo_db_endpoint = ec2.GatewayVpcEndpoint(
             self,

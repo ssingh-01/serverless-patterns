@@ -22,7 +22,7 @@ const deleteLicence = async (id, version) => {
 
   try {
     await dynamodb.update(params).promise();
-    console.log(`Successful deleted id ${id} with version ${version}`);    
+    console.log(`Successful deleted id ${id} with version ${version}`);
   } catch(err) {
     console.log(`Unable to update licence: ${id}. Error: ${err}`);
   }
@@ -45,7 +45,7 @@ const updateLicence = async (id, firstName, lastName, email, address, version) =
 
   try {
     await dynamodb.update(params).promise();
-    console.log(`Successfully created/updated id ${id}`);    
+    console.log(`Successfully created/updated id ${id}`);
   } catch(err) {
     console.log(`Unable to update licence: ${id}. Error: ${err}`);
   }

@@ -5,7 +5,11 @@
   "license": "MIT-0",
   "scripts": {
     "localVpcTest": "sls invoke local --function VpcLambdaFunction ",
-    "localOpenTest": "sls invoke local --function OpenLambdaFunction "
+    "localOpenTest": "sls invoke local --function OpenLambdaFunction ",
+    "lint": "eslint --ext .js,.jsx,.ts,.tsx .",
+    "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx}\""
   },
   "repository": {
     "type": "git",

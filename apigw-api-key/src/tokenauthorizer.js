@@ -2,7 +2,7 @@
  *  SPDX-License-Identifier: MIT-0
  */
 
-// A simple token-based authorizer example to demonstrate how to use an authorization token to allow or deny a request. 
+// A simple token-based authorizer example to demonstrate how to use an authorization token to allow or deny a request.
 
 'use strict';
 const { promisify } = require('util')
@@ -10,18 +10,18 @@ const sleep = promisify(setTimeout)
 const milliseconds = 1
 
 exports.handler = function(event, context, callback) {
-    
+
     console.log('Received event:', JSON.stringify(event, null, 2));
 
     sleep(milliseconds).then(() => {
         console.log('Slept for ' + milliseconds + ' milliseconds');
-        
+
         var user = 'user'
         var token_name = 'authorizationToken'
         var token = event[token_name];
-        
+
         console.log('Token: ' + token);
-        
+
         switch (token) {
             case 'Bearer allow':
                 console.log('Returning Allow');
@@ -44,7 +44,7 @@ exports.handler = function(event, context, callback) {
 
 // Help function to generate an IAM policy
 var generatePolicy = function(principalId, effect, resource) {
-    
+
     // Required output:
     var authResponse = {};
     authResponse.principalId = principalId;
@@ -59,7 +59,7 @@ var generatePolicy = function(principalId, effect, resource) {
         policyDocument.Statement[0] = statementOne;
         authResponse.policyDocument = policyDocument;
     }
-    
+
     // Optional output with custom properties of the String, Number or Boolean type.
     authResponse.context = {
         "stringKey": "stringval",
@@ -67,7 +67,7 @@ var generatePolicy = function(principalId, effect, resource) {
         "booleanKey": true,
         "authorizerTimestamp": +new Date
     };
-    
+
     console.log("Sent policy: " + authResponse.policyDocument);
     return authResponse;
 }

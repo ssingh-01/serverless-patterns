@@ -6,7 +6,7 @@ import base64
 from botocore.exceptions import ClientError
 
 bridge = boto3.client("events")
-    
+
 source_name = os.environ.get('SOURCE_NAME')
 detail_type = os.environ.get('DETAIL_TYPE')
 def post(event, context):
@@ -33,5 +33,4 @@ def post(event, context):
         }
     except ClientError as e:
         print(e)
-        return None    
-
+        return None

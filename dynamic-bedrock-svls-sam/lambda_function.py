@@ -29,16 +29,16 @@ def isbase64(payload):
 def lambda_handler(event, context):
     #fetch the resouce/model name
     resource = event['resource']
-    
+
     prompt = event['body']
-    
-    #check if payload is base64 encoded or not 
+
+    #check if payload is base64 encoded or not
     if isbase64(prompt) :
         base64_bytes = prompt.encode("ascii")
         sample_string_bytes = base64.b64decode(base64_bytes)
         prompt = sample_string_bytes.decode("ascii")
-    
-    
+
+
     #select invoke model based on the resource/model from the request path
     if resource == '/text/model_ai21_j2grande' :
         kwargs = {
@@ -64,7 +64,7 @@ def lambda_handler(event, context):
           "accept": "*/*",
           "body": "{\"prompt\":\"Human: "+ prompt +"\\nAssistant:\",\"max_tokens_to_sample\":300,\"temperature\":1,\"top_k\":250,\"top_p\":0.999,\"stop_sequences\":[\"\\n\\nHuman:\"],\"anthropic_version\":\"bedrock-2023-05-31\"}"
         }
-        
+
     elif resource == '/text/model_anthropic_claudev2' :
         kwargs = {
           "modelId": "anthropic.claude-v2",
@@ -92,33 +92,33 @@ def lambda_handler(event, context):
     print(response)
     response_body = json.loads(response.get('body').read())
     print(response_body)
-    
+
     #image output
     if resource == '/image':
         final_resp = response_body['artifacts'][0]['base64']
-        
+
         # Set the appropriate content type for your image
         response = {
         "statusCode": 200,
         "headers": {
-            "Content-Type": "image/png",  
+            "Content-Type": "image/png",
         },
         "isBase64Encoded": True,
         "body": final_resp
         }
         return response
-        
-    
+
+
     #anthropic output
     elif resource == '/text/model_anthropic_claudeinstant' or resource == '/text/model_anthropic_claudev2' :
         final_resp = response_body['completion']
-        
+
     #ai21 output
     else :
         final_resp = response_body['completions'][0]['data']['text']
-    
+
     #print(final_resp)
-    
+
     return {
         'statusCode': 200,
         'body': final_resp

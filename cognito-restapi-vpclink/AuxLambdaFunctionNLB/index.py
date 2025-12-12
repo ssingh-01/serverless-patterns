@@ -26,9 +26,9 @@ def handler(event, context):
     resource_type = name_filter_parts[0]
 
     if resource_type == "net":
-    
+
         response = {}
-        
+
         try:
             ec2 = boto3.client('ec2')
             response = ec2.describe_network_interfaces(
@@ -52,7 +52,7 @@ def handler(event, context):
             ip_addresses_string = separator.join(ip_addresses)
             response_data['IpAddresses'] = ip_addresses_string
             logger.info('NLB IP Addresses {}'.format(ip_addresses_string))
-            
+
             response_status = cfnresponse.SUCCESS
             cfnresponse.send(event, context, response_status, response_data)
 

@@ -11,7 +11,7 @@ new LambdaElasticacheIntegrationpatternCdkStack(app, 'LambdaElasticacheIntegrati
     /* Currently we are using account and region from CLI configuration. Comment if
     you are using other options*/
     env: {
-        account: process.env.CDK_DEFAULT_ACCOUNT, 
+        account: process.env.CDK_DEFAULT_ACCOUNT,
         region: process.env.CDK_DEFAULT_REGION
     }
     // Uncomment the next line if you know exactly what Account and Region you  want to deploy the stack to.

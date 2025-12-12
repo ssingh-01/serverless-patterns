@@ -9,6 +9,6 @@ exports.handler = async (event) => {
   // do some further processing on event
   let message ="Hello "+event.name +", from Lambda"
   console.log(message)
-  
+
   return message
 }

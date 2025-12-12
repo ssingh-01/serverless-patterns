@@ -17,12 +17,12 @@ class LambdaEfsCdkStack(Stack):
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-    
+
         _vpc = ec2.Vpc(self, 'theVpc', max_azs=2)
 
         _fs = efs.FileSystem(self, 'theFileSystem', vpc=_vpc, removal_policy=RemovalPolicy.DESTROY)
 
-        _access_point = _fs.add_access_point('theAccessPoint', 
+        _access_point = _fs.add_access_point('theAccessPoint',
                                             create_acl=efs.Acl(owner_gid='1001', owner_uid='1001', permissions='750'),
                                             path="/export/lambda",
                                             posix_user=efs.PosixUser(gid="1001",uid="1001"))

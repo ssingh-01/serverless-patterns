@@ -37,7 +37,7 @@ export class EbLambdaCloudeventsStack extends cdk.Stack {
       account: EventField.account,
       data: EventField.fromPath('$.detail')
     }
-    
+
     const targetLambdaTS = new LambdaFunction(lambdaTS, {
       retryAttempts: 0,
       deadLetterQueue: dlq,

@@ -39,7 +39,7 @@ class S3LargeDeploymentStack(cdk.Stack):
 
     # Function to Upload the File to Assets Bucket
     def upload_to_assets_bucket(self, construct_id, file_name):
-           
+
             file_path = './assets'
             file_name = file_name
             asset_bucket = s3assets.Asset(self, id=f'{construct_id}-AssetBucket',

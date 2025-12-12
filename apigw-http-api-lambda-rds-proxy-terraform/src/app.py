@@ -11,7 +11,7 @@ sys.path.insert(0, 'package/')
 import pymysql
 
 
-client = boto3.client('rds')  
+client = boto3.client('rds')
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -25,7 +25,7 @@ def generate_connection_token(username):
     port = environ.get('port')  # get the database port
     variables = {'region':region, 'proxy_endpoint':proxy_endpoint, 'port':port}
     logging.info(json.dumps(variables))
-    
+
     token = client.generate_db_auth_token(
         DBHostname=proxy_endpoint,
         Port=port,

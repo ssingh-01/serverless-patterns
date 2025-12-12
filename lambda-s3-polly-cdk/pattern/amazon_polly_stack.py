@@ -13,7 +13,7 @@ class AmazonPollyStack(Stack):
 
     def __init__(self, scope: Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
-        
+
         #Input Bucket
         self.input_bucket = s3.Bucket(self, "input-bucket",
                             versioned=True,
@@ -27,7 +27,7 @@ class AmazonPollyStack(Stack):
                                 encryption=s3.BucketEncryption.S3_MANAGED,
                                 block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
                                 enforce_ssl=True)
-        
+
         python_lambda_kwargs = {
             'handler': 'lambda_function.lambda_handler',
             'runtime': lambda_.Runtime.PYTHON_3_9,

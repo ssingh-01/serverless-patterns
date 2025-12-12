@@ -1,15 +1,15 @@
 import { CfnWebACL, CfnWebACLAssociation } from '@aws-cdk/aws-wafv2';
 import * as cdk from "@aws-cdk/core";
- 
+
 export class WafStack extends cdk.Stack {
     constructor(scope: cdk.Construct, id: string) {
         super(scope, id);
- 
+
         // const CustomHeader = new cdk.CfnParameter(this, "CustomHeader", {
         //     type: "String",
         //     default: "x-key"
         // });
- 
+
         //Web ACL
         const APIGatewayWebACL = new CfnWebACL(this, "APIGatewayWebACL", {
             name: "demo-api-gateway-webacl",
@@ -151,20 +151,19 @@ export class WafStack extends cdk.Stack {
                                         }]
                                     }
                                 },
-                               
+
                             ]
                         }
                     }
                 }
             ]
         });
- 
+
         // Web ACL Association
-        // const APIGatewayWebACLAssociation = 
+        // const APIGatewayWebACLAssociation =
         new CfnWebACLAssociation(this, "APIGatewayWebACLAssociation", {
             webAclArn: APIGatewayWebACL.attrArn,
             resourceArn: cdk.Fn.join("", ["arn:aws:apigateway:us-east-1::/restapis/", cdk.Fn.importValue("demorestapiid"), "/stages/prod", ])
         });
     }
 }
- 

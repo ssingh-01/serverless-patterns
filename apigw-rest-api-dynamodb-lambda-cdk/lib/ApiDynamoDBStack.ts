@@ -22,7 +22,7 @@ export class ApiDynamoDBStack extends Stack {
       tableName: modelName,
       stream: StreamViewType.NEW_AND_OLD_IMAGES
     });
-    
+
     const lambdaFunction = new lambda.Function(this, 'Function', {
       code: lambda.Code.fromAsset(path.join(__dirname, '../src')),
       handler: 'messageHandler.lambda_handler',
@@ -72,7 +72,7 @@ export class ApiDynamoDBStack extends Stack {
       },
       restApiName:`${modelName} Service`
     })
-   
+
     const getRole = new Role(this, 'getRole', {
       assumedBy: new ServicePrincipal('apigateway.amazonaws.com'),
     });

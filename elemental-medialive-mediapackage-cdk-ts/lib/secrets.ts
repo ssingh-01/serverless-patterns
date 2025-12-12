@@ -20,7 +20,7 @@ import { Construct } from "constructs";
 
 export class Secrets extends Construct {
   public readonly cdnSecret: secretsmanager.ISecret;
- 
+
   constructor(scope: Construct, id: string) {
     super(scope, id);
 

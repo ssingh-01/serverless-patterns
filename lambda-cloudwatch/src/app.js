@@ -18,5 +18,5 @@ exports.lambdaHandler = async (event, context) => {
     })
 
     console.log(await cloudwatch.putMetricData(params).promise())
-    
+
 };

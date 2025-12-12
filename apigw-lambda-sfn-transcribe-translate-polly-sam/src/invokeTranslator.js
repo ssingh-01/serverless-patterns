@@ -9,7 +9,7 @@ module.exports.handler = async (event, context) => {
 
   if (routeKey === "$connect") {
     // handle new connection
-    
+
     return {
       statusCode: 200
     }

@@ -1,5 +1,5 @@
 
-   
+
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: MIT-0
 #
@@ -33,7 +33,7 @@ class StorageStack(cdk.Stack):
 
         s3_bucket_name = self.node.try_get_context("s3bucketname")
 
-    
+
         s3_custom_bucket = s3.Bucket(
                 self, 'DQBucket',
                 block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
@@ -46,6 +46,3 @@ class StorageStack(cdk.Stack):
             )
 
         self.s3_custom_bucket = s3_custom_bucket
-
-       
-

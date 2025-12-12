@@ -7,14 +7,14 @@ import { S3EventSource} from 'aws-cdk-lib/aws-lambda-event-sources';
 export class S3ToLambdaCdkStack extends Stack {
   constructor(scope: Construct, id: string, props?: StackProps) {
     super(scope, id, props);
-    
+
     //Change this if desired
     const BUCKET_NAME = 'demo-bucket-serverless-patterns'
 
     // S3 bucket
     const bucket = new s3.Bucket(this, BUCKET_NAME, {
       /**
-       * The following properties ensure the bucket is properly 
+       * The following properties ensure the bucket is properly
        * deleted when we run cdk destroy */
       autoDeleteObjects: true,
       removalPolicy: RemovalPolicy.DESTROY

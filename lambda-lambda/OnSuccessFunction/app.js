@@ -8,5 +8,5 @@ exports.handler = async (event) => {
   // do some further processing on event
   console.log('Further processing for successful function invocation ')
   console.log(JSON.stringify(event, null, 2))
-  
+
 }

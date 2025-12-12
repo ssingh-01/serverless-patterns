@@ -30,7 +30,7 @@ describe('Bedrock Model invoked', () => {
                 }
             }
         }) as GraphQLResult<{invoke: {completion: string}}>
-    
+
         console.log(mutationPromise)
         if (mutationPromise?.data) {
             expect(mutationPromise.data.invoke).toBeTruthy()

@@ -15,7 +15,7 @@ class SqsToStepfunctionsFilterTransformStack(Stack):
         super().__init__(scope, construct_id, **kwargs)
 
         sourcepipe = sqs.Queue(self, 'sqsqueue-sourcepipe')
-        
+
 
         targetpipe = sfn.StateMachine(self, "sf-targetqueue-state-machine",
             definition=sfn.Pass(self, "start-state")
@@ -47,18 +47,18 @@ class SqsToStepfunctionsFilterTransformStack(Stack):
                 sqs_queue_parameters=pipes.CfnPipe.PipeSourceSqsQueueParametersProperty(
                     batch_size=1
                 )
-            
+
             ,
-            
+
             filter_criteria=pipes.CfnPipe.FilterCriteriaProperty(
                 filters=[pipes.CfnPipe.FilterProperty(
                     pattern=json.dumps({"body":{"status": ["COMPLETE"]}})
                     )]
                     )
-            
-            
+
+
             ),
-            
+
             target=targetpipe.state_machine_arn,
             target_parameters=pipes.CfnPipe.PipeTargetParametersProperty(
                 step_function_state_machine_parameters=pipes.CfnPipe.PipeTargetStateMachineParametersProperty(

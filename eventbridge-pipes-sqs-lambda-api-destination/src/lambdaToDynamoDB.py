@@ -7,9 +7,9 @@ client = boto3.client('dynamodb')
 
 def lambda_handler(event, context):
     print(event)
-  
+
     order = json.loads(event['body'])
-    
+
     # Example of 'order':
     # {
 	#   "order_id":"103",
@@ -17,13 +17,13 @@ def lambda_handler(event, context):
 	#   "amount": "50"
 	#   "type": "Food"
     # }
-    
+
     order = json.loads(event['body'])
     order_id = order['order_id']
     address = order['address']
     amount = order['amount']
     type = order['type']
-    
+
     insert_order = client.put_item(
         TableName='OrderTable',
         Item={

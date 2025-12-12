@@ -51,7 +51,7 @@ def MyTransform(glueContext, dfc) -> DynamicFrameCollection:
             f.col("birthday")
         )
     )
-  
+
     selected_df = selected_df.drop(f.col("birthday")) # dropping because new renamed column was created
 
     modified_dynf = DynamicFrame.fromDF(selected_df, glueContext, "modified_dynf")

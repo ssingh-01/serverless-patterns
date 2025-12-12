@@ -7,7 +7,7 @@ test('Validate stack resources', () => {
   const app = new cdk.App();
   const stack = new LambdaElasticacheIntegrationpatternCdk.LambdaElasticacheIntegrationpatternCdkStack(app, 'MyTestStack');
   const template = Template.fromStack(stack);
-  
+
   // Assert it creates the function with the correct properties
   template.hasResourceProperties("AWS::Lambda::Function", {
     Handler: "handler",
